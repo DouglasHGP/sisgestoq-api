@@ -22,7 +22,11 @@ class EntregaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'beneficiario_id' => 'required|exists:beneficiarios,id',
+            'user_id' => 'required|exists:users,id',
+            'data_entrega' => 'required|date',
+            'foto_comprovante_url' => 'nullable|string',
+            'assinatura_base64' => 'nullable|string',
         ];
     }
 }

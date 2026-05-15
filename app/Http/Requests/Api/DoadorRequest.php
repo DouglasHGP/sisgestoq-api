@@ -22,7 +22,11 @@ class DoadorRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'nome' => 'required|string|max:255',
+            'documento' => 'nullable|string|max:20',
+            'email' => 'nullable|email',
+            'tipo' => 'required|in:pessoa_fisica,pessoa_juridica',
+            'telefone' => 'nullable|string',
         ];
     }
 }

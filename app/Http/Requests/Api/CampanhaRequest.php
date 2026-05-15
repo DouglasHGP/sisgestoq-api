@@ -22,7 +22,10 @@ class CampanhaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'titulo' => 'required|string|max:200',
+            'data_inicio' => 'required|date',
+            'data_fim' => 'required|date|after_or_equal:data_inicio',
+            'meta_objetivo' => 'required|numeric',
         ];
     }
 }

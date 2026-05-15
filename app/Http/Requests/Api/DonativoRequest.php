@@ -22,7 +22,11 @@ class DonativoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'doador_id' => 'required|exists:doadors,id',
+            'campanha_id' => 'nullable|exists:campanhas,id',
+            'status' => 'required|in:prometido,recebido,cancelado',
+            'data_promessa' => 'required|date',
+            'data_recebimento' => 'nullable|date|after_or_equal:data_promessa',
         ];
     }
 }

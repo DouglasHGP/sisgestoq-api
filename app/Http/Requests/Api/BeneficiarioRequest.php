@@ -22,7 +22,8 @@ class BeneficiarioRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'nome' => 'required|string|max:255',
+            'documento' => 'required|string|unique:beneficiarios,documento,' . $this->route('beneficiario'),
         ];
     }
 }

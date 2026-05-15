@@ -22,7 +22,9 @@ class EstoqueRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'item_id' => 'required|exists:items,id',
+            'quantidade_atual' => 'required|numeric|min:0',
+            'estoque_minimo' => 'nullable|numeric|min:0',
         ];
     }
 }
