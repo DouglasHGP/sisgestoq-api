@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Models\Entrega;
 use App\Http\Requests\Api\EntregaRequest;
 
-class EntregaController extends BaseController
+class EntregaController extends OrionController
 {
     protected $model = Entrega::class;
     protected $request = EntregaRequest::class;
