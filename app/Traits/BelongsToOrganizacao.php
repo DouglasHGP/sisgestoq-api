@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Traits;
+namespace App\Traits;
 
 use App\Models\Organizacao;
 use Illuminate\Database\Eloquent\Builder;
