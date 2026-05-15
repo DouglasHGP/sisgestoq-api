@@ -1,0 +1,273 @@
+@startuml
+
+hide circle
+skinparam linetype ortho
+
+' =========================================================
+' ORGANIZAÇÃO / MULTI-TENANCY
+' =========================================================
+
+entity ORGANIZACAO {
+    *id : bigint <<PK>>
+    --
+    nome : string
+    documento : string
+    ativo : boolean
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+' =========================================================
+' USUÁRIOS / ACL
+' =========================================================
+
+entity USUARIO {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    nome : string
+    email : string
+    senha : string
+    cargo : string
+    ativo : boolean
+    ultimo_login_em : timestamp
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+entity PERMISSAO {
+    *id : bigint <<PK>>
+    --
+    nome : string
+    slug : string
+    descricao : text
+}
+
+entity USUARIO_PERMISSAO {
+    *usuario_id : bigint <<FK>>
+    *permissao_id : bigint <<FK>>
+    --
+    concedida_em : timestamp
+}
+
+entity LOG_AUDITORIA {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    usuario_id : bigint <<FK>>
+    acao : string
+    tabela_afetada : string
+    registro_id : bigint
+    payload_anterior : json
+    payload_novo : json
+    ip : string
+    user_agent : text
+    data_hora : timestamp
+}
+
+' =========================================================
+' CAMPANHAS
+' =========================================================
+
+entity CAMPANHA {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    titulo : string
+    descricao : text
+    data_inicio : date
+    data_fim : date
+    meta_objetivo : decimal
+    status : string
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+' =========================================================
+' DOADORES
+' =========================================================
+
+entity DOADOR {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    nome : string
+    documento : string
+    telefone : string
+    email : string
+    tipo : string
+    observacoes : text
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+' =========================================================
+' CATÁLOGO DE ITENS
+' =========================================================
+
+entity ITEM {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    nome : string
+    categoria : string
+    unidade_medida : string
+    perecivel : boolean
+    ativo : boolean
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+' =========================================================
+' DONATIVOS
+' =========================================================
+
+entity DONATIVO {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    doador_id : bigint <<FK>>
+    campanha_id : bigint <<FK>>
+    status : string
+    data_promessa : timestamp
+    data_recebimento : timestamp
+    observacoes : text
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+entity DONATIVO_ITEM {
+    *id : bigint <<PK>>
+    --
+    donativo_id : bigint <<FK>>
+    item_id : bigint <<FK>>
+    quantidade : decimal
+    validade : date
+    observacoes : text
+}
+
+' =========================================================
+' ESTOQUE
+' =========================================================
+
+entity ESTOQUE {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    item_id : bigint <<FK>>
+    quantidade_atual : decimal
+    estoque_minimo : decimal
+    updated_at : timestamp
+}
+
+entity MOVIMENTACAO_ESTOQUE {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    estoque_id : bigint <<FK>>
+    item_id : bigint <<FK>>
+    usuario_id : bigint <<FK>>
+    tipo_movimento : string
+    origem_tipo : string
+    origem_id : bigint
+    quantidade : decimal
+    data_movimentacao : timestamp
+    observacoes : text
+}
+
+' =========================================================
+' BENEFICIÁRIOS
+' =========================================================
+
+entity BENEFICIARIO {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    nome : string
+    documento : string
+    telefone : string
+    endereco : text
+    membros_familia : int
+    renda_familiar : decimal
+    vulnerabilidades : text
+    observacoes : text
+    status : string
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+' =========================================================
+' ENTREGAS
+' =========================================================
+
+entity ENTREGA {
+    *id : bigint <<PK>>
+    --
+    organizacao_id : bigint <<FK>>
+    beneficiario_id : bigint <<FK>>
+    operador_entrega_id : bigint <<FK>>
+    data_entrega : timestamp
+    foto_comprovante_url : string
+    assinatura_url : string
+    observacoes : text
+    status : string
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+entity ENTREGA_ITEM {
+    *id : bigint <<PK>>
+    --
+    entrega_id : bigint <<FK>>
+    estoque_id : bigint <<FK>>
+    item_id : bigint <<FK>>
+    quantidade : decimal
+}
+
+' =========================================================
+' RELACIONAMENTOS
+' =========================================================
+
+ORGANIZACAO ||--o{ USUARIO
+ORGANIZACAO ||--o{ CAMPANHA
+ORGANIZACAO ||--o{ DOADOR
+ORGANIZACAO ||--o{ ITEM
+ORGANIZACAO ||--o{ DONATIVO
+ORGANIZACAO ||--o{ ESTOQUE
+ORGANIZACAO ||--o{ MOVIMENTACAO_ESTOQUE
+ORGANIZACAO ||--o{ BENEFICIARIO
+ORGANIZACAO ||--o{ ENTREGA
+ORGANIZACAO ||--o{ LOG_AUDITORIA
+
+USUARIO ||--o{ LOG_AUDITORIA : gera
+
+USUARIO ||--o{ USUARIO_PERMISSAO
+PERMISSAO ||--o{ USUARIO_PERMISSAO
+
+CAMPANHA ||--o{ DONATIVO : recebe
+
+DOADOR ||--o{ DONATIVO : realiza
+
+DONATIVO ||--o{ DONATIVO_ITEM : contem
+
+ITEM ||--o{ DONATIVO_ITEM
+
+ITEM ||--|| ESTOQUE
+
+ESTOQUE ||--o{ MOVIMENTACAO_ESTOQUE
+
+USUARIO ||--o{ MOVIMENTACAO_ESTOQUE : movimenta
+
+ITEM ||--o{ MOVIMENTACAO_ESTOQUE
+
+BENEFICIARIO ||--o{ ENTREGA : recebe
+
+USUARIO ||--o{ ENTREGA : processa
+
+ENTREGA ||--o{ ENTREGA_ITEM : contem
+
+ITEM ||--o{ ENTREGA_ITEM
+
+ESTOQUE ||--o{ ENTREGA_ITEM
+
+@enduml
