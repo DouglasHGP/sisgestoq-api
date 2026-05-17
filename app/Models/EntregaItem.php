@@ -2,17 +2,32 @@
 
 namespace App\Models;
 
-use App\Traits\BelongsToOrganizacao;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class EntregaItem extends Model
 {
-    use BelongsToOrganizacao;
+    use HasFactory;
 
-    protected $fillable = ['entrega_id', 'estoque_id', 'item_id', 'quantidade'];
+    protected $table = 'entrega_itens';
 
-    public function item()
+    protected $fillable = [
+        'entrega_id',
+        'estoque_id',
+        'quantidade',
+    ];
+
+    protected $casts = [
+        'quantidade' => 'decimal:2',
+    ];
+
+    public function entrega()
     {
-        return $this->belongsTo(Item::class);
+        return $this->belongsTo(Entrega::class);
+    }
+
+    public function estoque()
+    {
+        return $this->belongsTo(Estoque::class);
     }
 }

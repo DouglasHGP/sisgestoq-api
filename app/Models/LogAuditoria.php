@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Traits\BelongsToOrganizacao;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class LogAuditoria extends Model
 {
+    use HasFactory;
     use BelongsToOrganizacao;
 
     protected $table = 'log_auditorias';
