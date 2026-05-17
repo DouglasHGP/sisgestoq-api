@@ -14,6 +14,10 @@ class OrganizacaoResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'nome',
+            'documento',
+            'ativo'
+        ];
     }
 }

@@ -14,6 +14,16 @@ class MovimentacaoEstoqueResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'organizacao_id',
+            'estoque_id',
+            'usuario_id',
+            'tipo_movimento',
+            'quantidade',
+            'origem_tipo',
+            'origem_id',
+            'data_movimentacao',
+            'observacoes',
+        ];
     }
 }

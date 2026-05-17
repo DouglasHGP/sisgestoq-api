@@ -14,6 +14,12 @@ class DonativoItemResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'donativo_id',
+            'item_id',
+            'quantidade',
+            'validade',
+            'observacoes',
+        ];
     }
 }
