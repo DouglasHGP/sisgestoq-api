@@ -38,7 +38,7 @@ class CampanhaController extends OrionController
         return [
             'titulo',
             'descricao',
-            'status', //confirmar se não é ativo
+            'ativo',
         ];
     }
 
@@ -49,7 +49,7 @@ class CampanhaController extends OrionController
     {
         return [
             'organizacao_id',
-            'status',
+            'ativo',
         ];
     }
 

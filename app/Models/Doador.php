@@ -19,7 +19,7 @@ class Doador extends Model
         'documento',
         'telefone',
         'email',
-        'tipo',
+        'tipo', // candidato a enum
         'observacoes',
     ];
 

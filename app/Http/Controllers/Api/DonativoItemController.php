@@ -38,7 +38,6 @@ class DonativoItemController extends OrionController
         return [
             'donativo_id',
             'item_id',
-            'quantidade',
             'validade',
         ];
     }
@@ -51,7 +50,6 @@ class DonativoItemController extends OrionController
         return [
             'donativo_id',
             'item_id',
-            'quantidade',
             'validade',
         ];
     }

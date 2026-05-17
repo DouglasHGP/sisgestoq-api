@@ -40,7 +40,7 @@ class EntregaController extends OrionController
             'beneficiario_id',
             'user_id',
             'data_entrega',
-            'possui_comprovacao',
+            'has_comprovacao',
             'status',
         ];
     }
@@ -55,7 +55,7 @@ class EntregaController extends OrionController
             'beneficiario_id',
             'user_id',
             'data_entrega',
-            'possui_comprovacao',
+            'has_comprovacao',
             'status',
         ];
     }

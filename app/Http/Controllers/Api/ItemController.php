@@ -37,8 +37,8 @@ class ItemController extends OrionController
     {
         return [
             'organizacao_id',
-            'categoria_item_id',
             'nome',
+            'categoria_item_id',
             'unidade_medida',
             'perecivel',
             'ativo',
@@ -52,8 +52,8 @@ class ItemController extends OrionController
     {
         return [
             'organizacao_id',
-            'categoria_item_id',
             'nome',
+            'categoria_item_id',
             'unidade_medida',
             'perecivel',
             'ativo',

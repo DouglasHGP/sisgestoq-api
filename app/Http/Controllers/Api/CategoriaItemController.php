@@ -37,6 +37,8 @@ class CategoriaItemController extends OrionController
     {
         return [
             'nome',
+            'categoria_item_id',
+
         ];
     }
 
@@ -47,6 +49,8 @@ class CategoriaItemController extends OrionController
     {
         return [
             'organizacao_id',
+            'categoria_item_id',
+            'perecivel',
             'ativo',
         ];
     }
