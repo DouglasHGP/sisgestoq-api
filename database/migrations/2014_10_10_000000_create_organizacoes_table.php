@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('documento')->unique();
             $table->boolean('ativo')->default(true);
             $table->timestamps();
+
+            $table->index('ativo');
         });
     }
 

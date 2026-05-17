@@ -11,15 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('items', function (Blueprint $table) {
+        Schema::create('itens', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('organizacao_id')->constrained('organizacoes');
+            $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
             $table->string('nome');
             $table->string('categoria');
             $table->string('unidade_medida');
             $table->boolean('perecivel')->default(false);
             $table->boolean('ativo')->default(true);
             $table->timestamps();
+
+            $table->index('organizacao_id');
+            $table->index('categoria');
+            $table->index('ativo');
+
+            $table->unique(['organizacao_id', 'nome']);
         });
     }
 
@@ -28,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('items');
+        Schema::dropIfExists('itens');
     }
 };

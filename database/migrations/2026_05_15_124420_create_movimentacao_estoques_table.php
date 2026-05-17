@@ -13,17 +13,22 @@ return new class extends Migration
     {
         Schema::create('movimentacao_estoques', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('organizacao_id')->constrained('organizacoes');
-            $table->foreignId('estoque_id')->constrained('estoques');
-            $table->foreignId('item_id')->constrained('items');
-            $table->foreignId('usuario_id')->constrained('users'); // Quem operou
-            $table->string('tipo_movimento'); // entrada, saida
+            $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
+            $table->foreignId('estoque_id')->constrained('estoques')->restrictOnDelete();
+            $table->foreignId('usuario_id')->constrained('users')->restrictOnDelete();
+            $table->string('tipo_movimento');
             $table->decimal('quantidade', 15, 2);
-            $table->string('origem_tipo')->nullable(); // Ex: Donativo, Entrega, Ajuste Manual
-            $table->unsignedBigInteger('origem_id')->nullable(); // ID do registro de origem
+            $table->string('origem_tipo')->nullable();
+            $table->unsignedBigInteger('origem_id')->nullable();
             $table->timestamp('data_movimentacao')->useCurrent();
             $table->text('observacoes')->nullable();
             $table->timestamps();
+
+            $table->index('organizacao_id');
+            $table->index('estoque_id');
+            $table->index('usuario_id');
+            $table->index('tipo_movimento');
+            $table->index(['origem_tipo', 'origem_id']);
         });
     }
 

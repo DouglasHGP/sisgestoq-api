@@ -11,16 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('doadors', function (Blueprint $table) {
+        Schema::create('doadores', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('organizacao_id')->constrained('organizacoes');
+            $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
             $table->string('nome');
-            $table->string('documento')->nullable(); // CPF ou CNPJ
+            $table->string('documento')->nullable();
             $table->string('telefone')->nullable();
             $table->string('email')->nullable();
-            $table->string('tipo')->default('pessoa_fisica'); // pessoa_fisica, pessoa_juridica
+            $table->string('tipo')->default('pessoa_fisica');
             $table->text('observacoes')->nullable();
             $table->timestamps();
+
+            $table->index('organizacao_id');
+            $table->index('tipo');
+
+            $table->unique(['organizacao_id', 'documento']);
         });
     }
 
@@ -29,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('doadors');
+        Schema::dropIfExists('doadores');
     }
 };

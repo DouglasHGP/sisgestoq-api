@@ -13,11 +13,17 @@ return new class extends Migration
     {
         Schema::create('estoques', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('organizacao_id')->constrained('organizacoes');
-            $table->foreignId('item_id')->constrained('items');
+            $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
+            $table->foreignId('item_id')->constrained('items')->restrictOnDelete();
             $table->decimal('quantidade_atual', 15, 2)->default(0);
             $table->decimal('estoque_minimo', 15, 2)->default(0);
             $table->timestamps();
+
+
+            $table->index('organizacao_id');
+            $table->index('item_id');
+
+            $table->unique(['organizacao_id', 'item_id']);
         });
     }
 

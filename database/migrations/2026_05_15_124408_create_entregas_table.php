@@ -13,13 +13,19 @@ return new class extends Migration
     {
         Schema::create('entregas', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('organizacao_id')->constrained('organizacoes');
-            $table->foreignId('beneficiario_id')->constrained('beneficiarios');
-            $table->foreignId('user_id')->constrained('users'); // Operador
-            $table->datetime('data_entrega');
-            $table->string('foto_comprovante_url')->nullable();
-            $table->text('assinatura_base64')->nullable();
+            $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
+            $table->foreignId('beneficiario_id')->constrained('beneficiarios')->restrictOnDelete();
+            $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
+            $table->dateTime('data_entrega');
+            $table->boolean('has_comprovacao')->default(false);
+            $table->string('status')->default('concluida');
+            $table->text('observacoes')->nullable();
             $table->timestamps();
+
+            $table->index('organizacao_id');
+            $table->index('beneficiario_id');
+            $table->index('user_id');
+            $table->index('status');
         });
     }
 

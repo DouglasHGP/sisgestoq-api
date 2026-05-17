@@ -11,13 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('entrega_items', function (Blueprint $table) {
+        Schema::create('entrega_itens', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('entrega_id')->constrained('entregas')->onDelete('cascade');
-            $table->foreignId('estoque_id')->constrained('estoques'); // Sai do estoque específico
-            $table->foreignId('item_id')->constrained('items');
+            $table->foreignId('entrega_id')->constrained('entregas')->cascadeOnDelete();
+            $table->foreignId('estoque_id')->constrained('estoques')->restrictOnDelete();
             $table->decimal('quantidade', 15, 2);
             $table->timestamps();
+
+            $table->index('entrega_id');
+            $table->index('estoque_id');
         });
     }
 

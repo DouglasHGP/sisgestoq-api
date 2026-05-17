@@ -13,13 +13,17 @@ return new class extends Migration
     {
         Schema::create('beneficiarios', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('organizacao_id')->constrained('organizacoes');
+            $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
             $table->string('nome');
-            $table->string('documento')->unique();
+            $table->string('documento');
             $table->text('endereco')->nullable();
             $table->decimal('renda_familiar', 10, 2)->nullable();
             $table->text('vulnerabilidades')->nullable();
             $table->timestamps();
+
+            $table->index('organizacao_id');
+
+            $table->unique(['organizacao_id', 'documento']);
         });
     }
 

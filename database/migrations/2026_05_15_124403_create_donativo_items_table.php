@@ -11,14 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('donativo_items', function (Blueprint $table) {
+        Schema::create('donativo_itens', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('donativo_id')->constrained('donativos')->onDelete('cascade');
-            $table->foreignId('item_id')->constrained('items');
+            $table->foreignId('donativo_id')->constrained('donativos')->cascadeOnDelete();
+            $table->foreignId('item_id')->constrained('items')->restrictOnDelete();
             $table->decimal('quantidade', 15, 2);
             $table->date('validade')->nullable();
             $table->text('observacoes')->nullable();
             $table->timestamps();
+
+            $table->index('donativo_id');
+            $table->index('item_id');
+            $table->index('validade');
         });
     }
 
@@ -27,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('donativo_items');
+        Schema::dropIfExists('donativo_itens');
     }
 };

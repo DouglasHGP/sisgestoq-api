@@ -13,15 +13,20 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('organizacao_id')->constrained('organizacoes')->onDelete('cascade');
+            $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
             $table->string('name');
-            $table->string('email')->unique();
+            $table->string('email');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('cargo')->nullable();
             $table->boolean('ativo')->default(true);
             $table->rememberToken();
             $table->timestamps();
+
+            $table->index('organizacao_id');
+            $table->index('ativo');
+
+            $table->unique(['organizacao_id', 'email']);
         });
     }
 
