@@ -10,5 +10,4 @@ class CampanhaController extends OrionController
 {
     protected $model = Campanha::class;
     protected $resource = CampanhaResource::class;
-    
 }

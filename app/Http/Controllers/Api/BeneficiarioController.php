@@ -9,5 +9,5 @@ use App\Http\Resources\Api\BeneficiarioResource;
 class BeneficiarioController extends OrionController
 {
     protected $model = Beneficiario::class;
-    protected $request = BeneficiarioResource::class;
+    protected $resource = BeneficiarioResource::class;
 }

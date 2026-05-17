@@ -9,10 +9,5 @@ use App\Http\Resources\Api\EntregaResource;
 class EntregaController extends OrionController
 {
     protected $model = Entrega::class;
-    protected $request = EntregaResource::class;
-
-    public function includes(): array
-    {
-        return ['itens', 'beneficiario', 'operador', 'itens.item'];
-    }
+    protected $resource = EntregaResource::class;
 }

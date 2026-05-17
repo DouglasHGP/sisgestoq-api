@@ -9,10 +9,5 @@ use App\Http\Resources\Api\DoadorResource;
 class DoadorController extends OrionController
 {
     protected $model = Doador::class;
-    protected $request = DoadorResource::class;
-
-    public function resolveModelRouteBinding($keyName = null): string
-    {
-        return 'doador';
-    }
+    protected $resource = DoadorResource::class;
 }

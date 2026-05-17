@@ -9,10 +9,5 @@ use App\Http\Resources\Api\ItemResource;
 class ItemController extends OrionController
 {
     protected $model = Item::class;
-    protected $request = ItemResource::class;
-
-    public function resolveModelRouteBinding($keyName = null): string
-{
-    return 'item';
-}
+    protected $resource = ItemResource::class;
 }

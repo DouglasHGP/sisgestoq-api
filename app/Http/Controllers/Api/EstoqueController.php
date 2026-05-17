@@ -9,5 +9,5 @@ use App\Http\Resources\Api\EstoqueResource;
 class EstoqueController extends OrionController
 {
     protected $model = Estoque::class;
-    protected $request = EstoqueResource::class;
+    protected $resource = EstoqueResource::class;
 }
