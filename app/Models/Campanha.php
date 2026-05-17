@@ -20,13 +20,14 @@ class Campanha extends Model
         'data_inicio',
         'data_fim',
         'meta_objetivo',
-        'status',
+        'ativo',
     ];
 
     protected $casts = [
         'data_inicio' => 'date',
         'data_fim' => 'date',
         'meta_objetivo' => 'decimal:2',
+        'ativo' => 'boolean',
     ];
 
     public function donativos()

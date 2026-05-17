@@ -11,12 +11,12 @@ class Item extends Model
     use HasFactory;
     use BelongsToOrganizacao;
 
-    protected $table = 'items';
+    protected $table = 'itens';
 
     protected $fillable = [
         'organizacao_id',
-        'categoria_item_id',
         'nome',
+        'categoria_item_id',
         'unidade_medida',
         'perecivel',
         'ativo',

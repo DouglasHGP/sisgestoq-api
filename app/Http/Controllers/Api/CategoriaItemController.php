@@ -8,6 +8,58 @@ use App\Http\Resources\Api\CategoriaItemResource;
 
 class CategoriaItemController extends OrionController
 {
+    /**
+     * Fully-qualified model class name
+     */
     protected $model = CategoriaItem::class;
+
+    /**
+     * Resource class
+     */
     protected $resource = CategoriaItemResource::class;
+
+    /**
+     * Request class
+     */
+    protected $request = CategoriaItemRequest::class;
+
+    /**
+     * Relations to eager load by default
+     */
+    protected $with = [
+        'organizacao',
+    ];
+
+    /**
+     * Searchable fields
+     */
+    public function searchableBy(): array
+    {
+        return [
+            'nome',
+        ];
+    }
+
+    /**
+     * Filterable fields
+     */
+    public function filterableBy(): array
+    {
+        return [
+            'organizacao_id',
+            'ativo',
+        ];
+    }
+
+    /**
+     * Sortable fields
+     */
+    public function sortableBy(): array
+    {
+        return [
+            'id',
+            'nome',
+            'created_at',
+        ];
+    }
 }

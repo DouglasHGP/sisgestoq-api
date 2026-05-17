@@ -8,6 +8,66 @@ use App\Http\Resources\Api\ItemResource;
 
 class ItemController extends OrionController
 {
+    /**
+     * Fully-qualified model class name
+     */
     protected $model = Item::class;
+
+    /**
+     * Resource class
+     */
     protected $resource = ItemResource::class;
+
+    /**
+     * Request class
+     */
+    protected $request = ItemRequest::class;
+
+    /**
+     * Relations to eager load by default
+     */
+    protected $with = [
+        'organizacao',
+    ];
+
+    /**
+     * Searchable fields
+     */
+    public function searchableBy(): array
+    {
+        return [
+            'organizacao_id',
+            'categoria_item_id',
+            'nome',
+            'unidade_medida',
+            'perecivel',
+            'ativo',
+        ];
+    }
+
+    /**
+     * Filterable fields
+     */
+    public function filterableBy(): array
+    {
+        return [
+            'organizacao_id',
+            'categoria_item_id',
+            'nome',
+            'unidade_medida',
+            'perecivel',
+            'ativo',
+        ];
+    }
+
+    /**
+     * Sortable fields
+     */
+    public function sortableBy(): array
+    {
+        return [
+            'id',
+            'created_at',
+        ];
+    }
 }

@@ -18,14 +18,14 @@ class Entrega extends Model
         'beneficiario_id',
         'user_id',
         'data_entrega',
-        'possui_comprovacao',
+        'has_comprovacao',
         'status',
         'observacoes',
     ];
 
     protected $casts = [
         'data_entrega' => 'datetime',
-        'possui_comprovacao' => 'boolean',
+        'has_comprovacao' => 'boolean',
     ];
 
     public function beneficiario()

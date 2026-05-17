@@ -8,6 +8,58 @@ use App\Http\Resources\Api\EstoqueResource;
 
 class EstoqueController extends OrionController
 {
+    /**
+     * Fully-qualified model class name
+     */
     protected $model = Estoque::class;
+
+    /**
+     * Resource class
+     */
     protected $resource = EstoqueResource::class;
+
+    /**
+     * Request class
+     */
+    protected $request = EstoqueRequest::class;
+
+    /**
+     * Relations to eager load by default
+     */
+    protected $with = [
+        'organizacao',
+    ];
+
+    /**
+     * Searchable fields
+     */
+    public function searchableBy(): array
+    {
+        return [
+            'organizacao_id',
+            'item_id',
+        ];
+    }
+
+    /**
+     * Filterable fields
+     */
+    public function filterableBy(): array
+    {
+        return [
+            'organizacao_id',
+            'item_id',
+        ];
+    }
+
+    /**
+     * Sortable fields
+     */
+    public function sortableBy(): array
+    {
+        return [
+            'id',
+            'created_at',
+        ];
+    }
 }

@@ -15,14 +15,14 @@ return new class extends Migration
             $table->id();
             $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
             $table->string('nome');
-            $table->string('categoria');
+            $table->string('categoria_item_id');
             $table->string('unidade_medida');
             $table->boolean('perecivel')->default(false);
             $table->boolean('ativo')->default(true);
             $table->timestamps();
 
             $table->index('organizacao_id');
-            $table->index('categoria');
+            $table->index('categoria_item_id');
             $table->index('ativo');
 
             $table->unique(['organizacao_id', 'nome']);
