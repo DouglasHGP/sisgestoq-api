@@ -15,13 +15,13 @@ class UserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'organizacao_id',
-            'name',
-            'email',
-            'email_verified_at',
-            'password',
-            'cargo',
-            'ativo'
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'email_verified_at' => $this->email_verified_at,
+            'password' => $this->password,
+            'cargo' => $this->cargo,
+            'ativo' => $this->ativo,
         ];
     }
 }

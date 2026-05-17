@@ -15,9 +15,10 @@ class OrganizacaoResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'nome',
-            'documento',
-            'ativo'
+            'id' => $this->id,
+            'nome' => $this->nome,
+            'documento' => $this->documento,
+            'ativo' => $this->ativo,
         ];
     }
 }

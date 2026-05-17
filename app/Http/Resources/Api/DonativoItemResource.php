@@ -15,11 +15,12 @@ class DonativoItemResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'donativo_id',
-            'item_id',
-            'quantidade',
-            'validade',
-            'observacoes',
+            'id' => $this->id,
+            'donativo_id' => $this->donativo_id,
+            'item_id' => $this->item_id,
+            'quantidade' => $this->quantidade,
+            'validade' => $this->validade,
+            'observacoes' => $this->observacoes,
         ];
     }
 }

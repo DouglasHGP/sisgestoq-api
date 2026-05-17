@@ -19,7 +19,7 @@ class CampanhaResource extends JsonResource
             'data_inicio' => $this->data_inicio,
             'data_fim' => $this->data_fim,
             'meta_objetivo' => $this->meta_objetivo,
-            'created_at' => $this->created_at,
+            'ativo' => $this->ativo,
         ];
     }
 }

@@ -18,8 +18,8 @@ class EntregaResource extends JsonResource
             'id' => $this->id,
             'beneficiario_id' => $this->beneficiario_id,
             'user_id' => $this->user_id,
-            'data_entrega' => $this->data_entrega,
-            'foto_comprovante_url' => $this->foto_comprovante_url,
+            'has_comprovacao' => $this->has_comprovacao,
+            'status' => $this->status,
             'observacoes' => $this->observacoes
         ];
     }

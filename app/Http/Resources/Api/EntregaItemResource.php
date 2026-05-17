@@ -15,9 +15,10 @@ class EntregaItemResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'entrega_id',
-            'estoque_id',
-            'quantidade',
+            'id' => $this->id,
+            'entrega_id' => $this->entrega_id,
+            'estoque_id' => $this->estoque_id,
+            'quantidade' => $this->quantidade,
         ];
     }
 }

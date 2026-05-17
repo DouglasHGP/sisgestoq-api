@@ -15,15 +15,15 @@ class MovimentacaoEstoqueResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'organizacao_id',
-            'estoque_id',
-            'usuario_id',
-            'tipo_movimento',
-            'quantidade',
-            'origem_tipo',
-            'origem_id',
-            'data_movimentacao',
-            'observacoes',
+            'id' => $this->id,
+            'estoque_id' => $this->estoque_id,
+            'usuario_id' => $this->usuario_id,
+            'tipo_movimento' => $this->tipo_movimento,
+            'quantidade' => $this->quantidade,
+            'origem_tipo' => $this->origem_tipo,
+            'origem_id' => $this->origem_id,
+            'data_movimentacao' => $this->data_movimentacao,
+            'observacoes' => $this->observacoes,
         ];
     }
 }

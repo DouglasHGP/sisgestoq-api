@@ -17,7 +17,7 @@ class ItemResource extends JsonResource
         return [
             'id' => $this->id,
             'nome' => $this->nome,
-            'categoria' => $this->categoria,
+            'categoria_item_id' => $this->categoria_item_id,
             'unidade_medida' => $this->unidade_medida,
             'perecível' => $this->perecível,
             'ativo' => $this->ativo,
