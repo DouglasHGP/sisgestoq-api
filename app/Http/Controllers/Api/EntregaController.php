@@ -28,6 +28,9 @@ class EntregaController extends OrionController
      */
     protected $with = [
         'organizacao',
+        'beneficiario',
+        'operador',
+        'itens',
     ];
 
     /**
@@ -36,12 +39,8 @@ class EntregaController extends OrionController
     public function searchableBy(): array
     {
         return [
-            'organizacao_id',
-            'beneficiario_id',
-            'user_id',
-            'data_entrega',
-            'has_comprovacao',
             'status',
+            'observacoes',
         ];
     }
 
@@ -54,9 +53,9 @@ class EntregaController extends OrionController
             'organizacao_id',
             'beneficiario_id',
             'user_id',
-            'data_entrega',
             'has_comprovacao',
             'status',
+            'data_entrega',
         ];
     }
 
@@ -67,6 +66,7 @@ class EntregaController extends OrionController
     {
         return [
             'id',
+            'data_entrega',
             'created_at',
         ];
     }

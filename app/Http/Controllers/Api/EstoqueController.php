@@ -28,6 +28,8 @@ class EstoqueController extends OrionController
      */
     protected $with = [
         'organizacao',
+        'item',
+        'movimentacoes',
     ];
 
     /**
@@ -35,10 +37,7 @@ class EstoqueController extends OrionController
      */
     public function searchableBy(): array
     {
-        return [
-            'organizacao_id',
-            'item_id',
-        ];
+        return [];
     }
 
     /**
@@ -59,6 +58,8 @@ class EstoqueController extends OrionController
     {
         return [
             'id',
+            'quantidade_atual',
+            'estoque_minimo',
             'created_at',
         ];
     }

@@ -28,6 +28,9 @@ class DonativoController extends OrionController
      */
     protected $with = [
         'organizacao',
+        'doador',
+        'campanha',
+        'itens',
     ];
 
     /**
@@ -36,12 +39,8 @@ class DonativoController extends OrionController
     public function searchableBy(): array
     {
         return [
-            'doador_id',
-            'campanha_id',
             'status',
-            'organizacao_id',
-            'data_promessa',
-            'data_recebimento',
+            'observacoes',
         ];
     }
 
@@ -51,10 +50,10 @@ class DonativoController extends OrionController
     public function filterableBy(): array
     {
         return [
+            'organizacao_id',
             'doador_id',
             'campanha_id',
             'status',
-            'organizacao_id',
             'data_promessa',
             'data_recebimento',
         ];
@@ -67,6 +66,8 @@ class DonativoController extends OrionController
     {
         return [
             'id',
+            'data_promessa',
+            'data_recebimento',
             'created_at',
         ];
     }

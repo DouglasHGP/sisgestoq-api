@@ -28,6 +28,8 @@ class ItemController extends OrionController
      */
     protected $with = [
         'organizacao',
+        'categoria',
+        'estoque',
     ];
 
     /**
@@ -36,12 +38,8 @@ class ItemController extends OrionController
     public function searchableBy(): array
     {
         return [
-            'organizacao_id',
             'nome',
-            'categoria_item_id',
             'unidade_medida',
-            'perecivel',
-            'ativo',
         ];
     }
 
@@ -52,7 +50,6 @@ class ItemController extends OrionController
     {
         return [
             'organizacao_id',
-            'nome',
             'categoria_item_id',
             'unidade_medida',
             'perecivel',
@@ -67,6 +64,7 @@ class ItemController extends OrionController
     {
         return [
             'id',
+            'nome',
             'created_at',
         ];
     }
