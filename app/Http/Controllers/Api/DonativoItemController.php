@@ -27,7 +27,8 @@ class DonativoItemController extends OrionController
      * Relations to eager load by default
      */
     protected $with = [
-        'organizacao',
+        'donativo',
+        'item',
     ];
 
     /**
@@ -36,9 +37,7 @@ class DonativoItemController extends OrionController
     public function searchableBy(): array
     {
         return [
-            'donativo_id',
-            'item_id',
-            'validade',
+            'observacoes',
         ];
     }
 
@@ -61,6 +60,8 @@ class DonativoItemController extends OrionController
     {
         return [
             'id',
+            'validade',
+            'quantidade',
             'created_at',
         ];
     }

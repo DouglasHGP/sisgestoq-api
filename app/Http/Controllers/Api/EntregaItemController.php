@@ -27,7 +27,8 @@ class EntregaItemController extends OrionController
      * Relations to eager load by default
      */
     protected $with = [
-        'organizacao',
+        'entrega',
+        'estoque',
     ];
 
     /**
@@ -35,10 +36,7 @@ class EntregaItemController extends OrionController
      */
     public function searchableBy(): array
     {
-        return [
-            'entrega_id',
-            'estoque_id',
-        ];
+        return [];
     }
 
     /**
@@ -59,7 +57,7 @@ class EntregaItemController extends OrionController
     {
         return [
             'id',
-            'nome',
+            'quantidade',
             'created_at',
         ];
     }

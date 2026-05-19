@@ -38,7 +38,6 @@ class OrganizacaoController extends OrionController
         return [
             'nome',
             'documento',
-            'ativo'
         ];
     }
 
@@ -48,9 +47,7 @@ class OrganizacaoController extends OrionController
     public function filterableBy(): array
     {
         return [
-            'nome',
-            'documento',
-            'ativo'
+            'ativo',
         ];
     }
 
@@ -61,6 +58,7 @@ class OrganizacaoController extends OrionController
     {
         return [
             'id',
+            'nome',
             'created_at',
         ];
     }

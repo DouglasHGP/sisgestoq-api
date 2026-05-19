@@ -28,6 +28,7 @@ class LogAuditoriaController extends OrionController
      */
     protected $with = [
         'organizacao',
+        'user',
     ];
 
     /**
@@ -36,13 +37,10 @@ class LogAuditoriaController extends OrionController
     public function searchableBy(): array
     {
         return [
-            'organizacao_id',
-            'user_id',
             'acao',
             'entidade_tipo',
-            'entidade_id',
+            'ip',
             'user_agent',
-            'data_evento',
         ];
     }
 
@@ -57,7 +55,6 @@ class LogAuditoriaController extends OrionController
             'acao',
             'entidade_tipo',
             'entidade_id',
-            'user_agent',
             'data_evento',
         ];
     }
@@ -69,6 +66,7 @@ class LogAuditoriaController extends OrionController
     {
         return [
             'id',
+            'data_evento',
             'created_at',
         ];
     }

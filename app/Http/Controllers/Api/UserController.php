@@ -36,8 +36,9 @@ class UserController extends OrionController
     public function searchableBy(): array
     {
         return [
-            'entrega_id',
-            'estoque_id',
+            'name',
+            'email',
+            'cargo',
         ];
     }
 
@@ -47,8 +48,9 @@ class UserController extends OrionController
     public function filterableBy(): array
     {
         return [
-            'entrega_id',
-            'estoque_id',
+            'organizacao_id',
+            'cargo',
+            'ativo',
         ];
     }
 
@@ -59,7 +61,8 @@ class UserController extends OrionController
     {
         return [
             'id',
-            'nome',
+            'name',
+            'email',
             'created_at',
         ];
     }

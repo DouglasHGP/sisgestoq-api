@@ -28,6 +28,8 @@ class MovimentacaoEstoqueController extends OrionController
      */
     protected $with = [
         'organizacao',
+        'estoque',
+        'operador',
     ];
 
     /**
@@ -36,14 +38,9 @@ class MovimentacaoEstoqueController extends OrionController
     public function searchableBy(): array
     {
         return [
-            'organizacao_id',
-            'estoque_id',
-            'usuario_id',
             'tipo_movimento',
-            'quantidade',
             'origem_tipo',
-            'origem_id',
-            'data_movimentacao',
+            'observacoes',
         ];
     }
 
@@ -57,7 +54,6 @@ class MovimentacaoEstoqueController extends OrionController
             'estoque_id',
             'usuario_id',
             'tipo_movimento',
-            'quantidade',
             'origem_tipo',
             'origem_id',
             'data_movimentacao',
@@ -71,6 +67,8 @@ class MovimentacaoEstoqueController extends OrionController
     {
         return [
             'id',
+            'quantidade',
+            'data_movimentacao',
             'created_at',
         ];
     }
