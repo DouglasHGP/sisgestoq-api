@@ -74,12 +74,11 @@ class CheckinDonativoController extends Controller
                 /**
                  * Atualiza pivot do donativo
                  */
-                $donativo->itens()->updateExistingPivot(
-                    $itemInput['item_id'],
-                    [
+                $donativo->itens()
+                    ->where('item_id', $itemInput['item_id'])
+                    ->update([
                         'quantidade' => $itemInput['quantidade_recebida'],
-                    ]
-                );
+                    ]);
 
                 /**
                  * Localiza ou cria o estoque consolidado
