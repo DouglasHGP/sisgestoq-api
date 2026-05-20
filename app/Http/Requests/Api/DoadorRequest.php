@@ -12,7 +12,7 @@ class DoadorRequest extends Request
             'nome' => 'required|string|max:255',
             'documento' => 'nullable|string|max:20',
             'email' => 'nullable|email',
-            'tipo' => 'required|in:pessoa_fisica,pessoa_juridica',
+            'tipo' => 'required|in:PF,PJ',
             'telefone' => 'nullable|string',
         ];
     }
