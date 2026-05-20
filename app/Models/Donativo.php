@@ -28,6 +28,34 @@ class Donativo extends Model
         'data_recebimento' => 'datetime',
     ];
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::saved(function ($model) {
+            $itensInput = request('itens');
+
+            if (is_array($itensInput)) {
+                // Primeiramente, vamos checar se o payload tem a estrutura de cadastro de promessa
+                // Se a primeira linha do array tiver 'quantidade', significa que veio da DonativosPage
+                if (isset($itensInput[0]) && isset($itensInput[0]['quantidade'])) {
+
+                    // Limpa vínculos antigos para evitar duplicidade
+                    $model->itens()->delete();
+
+                    foreach ($itensInput as $item) {
+                        $model->itens()->create([
+                            'item_id'     => $item['item_id'],
+                            'quantidade'  => $item['quantidade'],
+                            'validade'    => $item['validade'] ?? null,
+                            'observacoes' => $item['observacoes'] ?? null,
+                        ]);
+                    }
+                }
+            }
+        });
+    }
+
     public function doador()
     {
         return $this->belongsTo(Doador::class);

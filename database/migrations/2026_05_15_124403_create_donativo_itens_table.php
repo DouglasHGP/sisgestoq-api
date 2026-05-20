@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('donativo_itens', function (Blueprint $table) {
             $table->id();
             $table->foreignId('donativo_id')->constrained('donativos')->cascadeOnDelete();
-            $table->foreignId('item_id')->constrained('items')->restrictOnDelete();
+            $table->foreignId('item_id')->constrained('itens')->restrictOnDelete();
             $table->decimal('quantidade', 15, 2);
             $table->date('validade')->nullable();
             $table->text('observacoes')->nullable();

@@ -9,7 +9,7 @@ class DonativoRequest extends Request
     public function commonRules(): array
     {
         return [
-            'doador_id' => 'required|exists:doadors,id',
+            'doador_id' => 'required|exists:doadores,id',
             'campanha_id' => 'nullable|exists:campanhas,id',
             'status' => 'required|in:prometido,recebido,cancelado',
             'data_promessa' => 'required|date',

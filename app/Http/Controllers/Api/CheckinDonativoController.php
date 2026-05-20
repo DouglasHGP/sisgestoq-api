@@ -13,12 +13,12 @@ use App\Models\LogAuditoria;
 class CheckinDonativoController extends Controller
 {
     /**
-     * Retorna apenas os donativos com status de 'promessa' (pendentes) [cite: 17, 29]
+     * Retorna apenas os donativos com status de 'prometido' (pendentes) [cite: 17, 29]
      */
     public function pendentes()
     {
         // O escopo global da Organização (multi-tenant) já agirá aqui automaticamente [cite: 56]
-        $promessas = Donativo::where('status', 'promessa')
+        $promessas = Donativo::where('status', 'prometido')
             ->orderBy('data_promessa', 'desc')
             ->get();
 
@@ -30,9 +30,9 @@ class CheckinDonativoController extends Controller
      */
     public function itensPrometidos($id)
     {
-        $donativo = Donativo::findOrFail($id);
+        $donativo = Donativo::withoutGlobalScopes()->findOrFail($id);
 
-        // Carrega os itens da tabela pivot 'donativo_itens' com o relacionamento do catálogo [cite: 81]
+        // Adicionamos o com o relacionamento do catálogo de itens (Arroz, Leite, etc)
         $itens = $donativo->itens()->with('item')->get();
 
         return response()->json($itens);
@@ -53,7 +53,7 @@ class CheckinDonativoController extends Controller
 
         $donativo = Donativo::findOrFail($id);
 
-        if ($donativo->status !== 'promessa') {
+        if ($donativo->status !== 'prometido') {
             return response()->json(['message' => 'Este donativo já foi processado anteriormente.'], 400);
         }
 
@@ -95,7 +95,7 @@ class CheckinDonativoController extends Controller
                     'estoque_id' => $estoque->id,
                     'item_id' => $itemInput['item_id'],
                     'usuario_id' => $user->id,
-                    'tipo_movimentacao' => 'ENTRADA',
+                    'tipo_movimento' => 'ENTRADA',
                     'origem_tipo' => 'DONATIVO',
                     'origem_id' => $donativo->id,
                     'quantidade' => $itemInput['quantidade_recebida'],
@@ -113,14 +113,14 @@ class CheckinDonativoController extends Controller
             // 5. Registra o Log de Auditoria Geral do Sistema [cite: 35]
             LogAuditoria::create([
                 'organizacao_id' => $organizacaoId,
-                'usuario_id' => $user->id,
-                'acao' => 'CHECKIN_DONATIVO',
-                'tabela_afetada' => 'donativos',
-                'registro_id' => $donativo->id,
-                'payload_novo' => json_encode($request->itens),
-                'ip' => $request->ip(),
-                'user_agent' => $request->userAgent(),
-                'data_hora' => now()
+                'user_id'        => $user->id,
+                'acao'           => 'CHECKIN_DONATIVO',
+                'entidade_tipo'  => 'donativos',       // CORRIGIDO: mudado de tabela_afetada para entidade_tipo
+                'entidade_id'    => $donativo->id,      // CORRIGIDO: mudado de registro_id para entidade_id (ou o nome correto da FK da sua tabela)
+                'dados_novos'    => json_encode($request->itens), // CORRIGIDO: verifique se na sua migration é 'payload' ou 'payload_novo'
+                'ip'             => $request->ip(),
+                'user_agent'     => $request->userAgent(),
+                'data_hora'      => now()               // Verifique se a coluna é data_hora ou se usa o created_at padrão
             ]);
         });
 

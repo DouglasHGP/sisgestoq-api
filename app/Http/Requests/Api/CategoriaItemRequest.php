@@ -13,11 +13,6 @@ class CategoriaItemRequest extends Request
         $categoriaItemId = $this->route('categoria_item')?->id;
 
         return [
-            'organizacao_id' => [
-                'required',
-                'exists:organizacoes,id',
-            ],
-
             'nome' => [
                 'required',
                 'string',

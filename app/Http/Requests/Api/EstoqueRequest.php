@@ -9,7 +9,7 @@ class EstoqueRequest extends Request
     public function commonRules(): array
     {
         return [
-            'item_id' => 'required|exists:items,id',
+            'item_id' => 'required|exists:itens,id',
             'quantidade_atual' => 'required|numeric|min:0',
             'estoque_minimo' => 'nullable|numeric|min:0',
         ];

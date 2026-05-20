@@ -10,7 +10,7 @@ class ItemRequest extends Request
     {
         return [
             'nome' => 'required|string|max:100',
-            'categoria' => 'required|string',
+            'categoria_item_id' => 'required|integer|exists:categoria_itens,id',
             'unidade_medida' => 'required|string|max:10',
         ];
     }

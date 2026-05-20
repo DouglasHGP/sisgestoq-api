@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\{
     CampanhaController,
     DoadorController,
     BeneficiarioController,
+    CategoriaItemController,
     ItemController,
     EstoqueController,
     DonativoController,
@@ -36,6 +37,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Orion::resource('campanhas', CampanhaController::class);
         Orion::resource('doadores', DoadorController::class);
         Orion::resource('beneficiarios', BeneficiarioController::class);
+        Orion::resource('categoria-itens', CategoriaItemController::class);
         Orion::resource('itens', ItemController::class);
         Orion::resource('estoque', EstoqueController::class);
         Orion::resource('donativos', DonativoController::class);
