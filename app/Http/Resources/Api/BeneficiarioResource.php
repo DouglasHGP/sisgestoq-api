@@ -18,9 +18,11 @@ class BeneficiarioResource extends JsonResource
             'id' => $this->id,
             'nome' => $this->nome,
             'documento' => $this->documento,
+            'telefone' => $this->telefone,
             'endereco' => $this->endereco,
             'renda_familiar' => $this->renda_familiar,
-            'venerabilidades' => $this->vulnerabilidades,
+            'observacoes' => $this->observacoes,
+            'ativo' => $this->ativo,
         ];
     }
 }

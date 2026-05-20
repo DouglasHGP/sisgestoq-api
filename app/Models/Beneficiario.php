@@ -17,13 +17,16 @@ class Beneficiario extends Model
         'organizacao_id',
         'nome',
         'documento',
+        'telefone',
         'endereco',
         'renda_familiar',
-        'vulnerabilidades',
+        'observacoes',
+        'ativo',
     ];
 
     protected $casts = [
         'renda_familiar' => 'decimal:2',
+        'ativo' => 'boolean',
     ];
 
     public function entregas()

@@ -47,7 +47,6 @@ class CheckinDonativoController extends Controller
             'itens' => 'required|array',
             'itens.*.item_id' => 'required|exists:itens,id',
             'itens.*.quantidade_recebida' => 'required|numeric|min:0.01',
-            'itens.*.lote' => 'nullable|string',
             'itens.*.data_validade' => 'nullable|date',
         ]);
 
@@ -78,7 +77,6 @@ class CheckinDonativoController extends Controller
                     [
                         'organizacao_id' => $organizacaoId,
                         'item_id' => $itemInput['item_id'],
-                        'lote' => $itemInput['lote'] ?? 'GENERICO',
                     ],
                     [
                         'quantidade_atual' => 0,

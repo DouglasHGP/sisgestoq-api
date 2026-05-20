@@ -56,13 +56,13 @@ entity LOG_AUDITORIA {
     organizacao_id : bigint <<FK>>
     usuario_id : bigint <<FK>>
     acao : string
-    tabela_afetada : string
-    registro_id : bigint
-    payload_anterior : json
-    payload_novo : json
+    entidade_tipo : string
+    entidade_id : bigint
+    dados_anteriores : json
+    dados_novos : json
     ip : string
     user_agent : text
-    data_hora : timestamp
+    data_evento : timestamp
 }
 
 ' =========================================================
@@ -189,9 +189,8 @@ entity BENEFICIARIO {
     endereco : text
     membros_familia : int
     renda_familiar : decimal
-    vulnerabilidades : text
     observacoes : text
-    status : string
+    ativo : boolean
     created_at : timestamp
     updated_at : timestamp
 }
@@ -205,10 +204,9 @@ entity ENTREGA {
     --
     organizacao_id : bigint <<FK>>
     beneficiario_id : bigint <<FK>>
-    operador_entrega_id : bigint <<FK>>
+    user_id : bigint <<FK>>
     data_entrega : timestamp
-    foto_comprovante_url : string
-    assinatura_url : string
+    has_comprovante : boolean
     observacoes : text
     status : string
     created_at : timestamp

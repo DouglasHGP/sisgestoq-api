@@ -16,9 +16,11 @@ return new class extends Migration
             $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
             $table->string('nome');
             $table->string('documento');
+            $table->string('telefone')->nullable();
             $table->text('endereco')->nullable();
             $table->decimal('renda_familiar', 10, 2)->nullable();
-            $table->text('vulnerabilidades')->nullable();
+            $table->text('observacoes')->nullable();
+            $table->boolean('ativo')->default(true);
             $table->timestamps();
 
             $table->index('organizacao_id');
