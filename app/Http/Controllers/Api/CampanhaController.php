@@ -36,7 +36,7 @@ class CampanhaController extends OrionController
     public function searchableBy(): array
     {
         return [
-            'titulo',
+            'nome',
             'descricao',
             'ativo',
         ];
@@ -60,7 +60,7 @@ class CampanhaController extends OrionController
     {
         return [
             'id',
-            'titulo',
+            'nome',
             'data_inicio',
             'data_fim',
             'created_at',
