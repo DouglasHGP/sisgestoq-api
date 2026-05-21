@@ -13,7 +13,8 @@ use App\Http\Controllers\Api\{
     DonativoController,
     CheckinDonativoController,
     EntregaController,
-    EntregaProcessamentoController
+    EntregaProcessamentoController,
+    UserController
 };
 
 /*
@@ -45,5 +46,6 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Orion::resource('estoque', EstoqueController::class);
         Orion::resource('donativos', DonativoController::class);
         Orion::resource('entregas', EntregaController::class);
+        Orion::resource('usuarios', UserController::class);
     });
 });

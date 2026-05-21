@@ -71,7 +71,7 @@ class EntregaController extends OrionController
             'beneficiario_id',
             'user_id',
             'has_comprovacao',
-            'status',
+            'status', // vai ser retirado, pois has_comprovacao já faz isso
             'data_entrega',
         ];
     }
