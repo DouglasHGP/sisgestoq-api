@@ -9,8 +9,19 @@ use Orion\Http\Controllers\Controller as OrionController;
 
 class EntregaController extends OrionController
 {
+    /**
+     * Fully-qualified model class name
+     */
     protected $model = Entrega::class;
+
+    /**
+     * Resource class
+     */
     protected $resource = EntregaResource::class;
+
+    /**
+     * Request class
+     */
     protected $request = EntregaRequest::class;
 
     /**
