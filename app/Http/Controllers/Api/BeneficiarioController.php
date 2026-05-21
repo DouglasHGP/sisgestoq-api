@@ -48,6 +48,7 @@ class BeneficiarioController extends OrionController
     {
         return [
             'organizacao_id',
+            'ativo',
         ];
     }
 
