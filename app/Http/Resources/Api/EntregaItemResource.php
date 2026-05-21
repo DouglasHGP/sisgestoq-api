@@ -19,6 +19,7 @@ class EntregaItemResource extends JsonResource
             'entrega_id' => $this->entrega_id,
             'estoque_id' => $this->estoque_id,
             'quantidade' => $this->quantidade,
+            'estoque' => new EstoqueResource($this->whenLoaded('estoque')),
         ];
     }
 }
