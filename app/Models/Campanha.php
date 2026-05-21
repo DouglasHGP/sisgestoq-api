@@ -15,7 +15,7 @@ class Campanha extends Model
 
     protected $fillable = [
         'organizacao_id',
-        'titulo',
+        'nome',
         'descricao',
         'data_inicio',
         'data_fim',

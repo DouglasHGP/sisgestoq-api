@@ -14,7 +14,7 @@ class CampanhaResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'titulo' => $this->titulo,
+            'nome' => $this->nome,
             'descricao' => $this->descricao,
             'data_inicio' => $this->data_inicio,
             'data_fim' => $this->data_fim,

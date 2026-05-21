@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('campanhas', function (Blueprint $table) {
             $table->id();
             $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
-            $table->string('titulo');
+            $table->string('nome');
             $table->text('descricao')->nullable();
             $table->date('data_inicio');
             $table->date('data_fim');
@@ -23,8 +23,8 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index('organizacao_id');
-            $table->index('status');
-            $table->index(['organizacao_id', 'status']);
+            $table->index('ativo');
+            $table->index(['organizacao_id', 'ativo']);
         });
     }
 
