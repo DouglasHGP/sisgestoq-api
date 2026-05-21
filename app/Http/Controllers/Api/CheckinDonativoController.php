@@ -90,7 +90,6 @@ class CheckinDonativoController extends Controller
                     ],
                     [
                         'quantidade_atual' => 0,
-                        'estoque_minimo' => 0,
                     ]
                 );
 

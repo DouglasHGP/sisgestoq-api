@@ -17,8 +17,7 @@ class EstoqueResource extends JsonResource
         return [
             'id' => $this->id,
             'item_id' => $this->item_id,
-            'quantidade_atual' => $this->quantidade_atual,
-            'estoque_minimo' => $this->estoque_minimo,
+            'quantidade_atual' => $this->quantidade_atual
         ];
     }
 }

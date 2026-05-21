@@ -11,7 +11,6 @@ class EstoqueRequest extends Request
         return [
             'item_id' => 'required|exists:itens,id',
             'quantidade_atual' => 'required|numeric|min:0',
-            'estoque_minimo' => 'nullable|numeric|min:0',
         ];
     }
 }

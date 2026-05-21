@@ -37,8 +37,6 @@ class CategoriaItemController extends OrionController
     {
         return [
             'nome',
-            'categoria_item_id',
-
         ];
     }
 
