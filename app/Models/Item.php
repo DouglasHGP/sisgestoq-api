@@ -19,6 +19,7 @@ class Item extends Model
         'categoria_item_id',
         'unidade_medida',
         'perecivel',
+        'estoque_minimo',
         'ativo',
     ];
 

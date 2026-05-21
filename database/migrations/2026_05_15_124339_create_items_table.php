@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('categoria_item_id');
             $table->string('unidade_medida');
             $table->boolean('perecivel')->default(false);
+            $table->decimal('estoque_minimo', 15, 2)->default(0);
             $table->boolean('ativo')->default(true);
             $table->timestamps();
 

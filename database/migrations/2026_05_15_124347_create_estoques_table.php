@@ -16,7 +16,6 @@ return new class extends Migration
             $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
             $table->foreignId('item_id')->constrained('itens')->restrictOnDelete();
             $table->decimal('quantidade_atual', 15, 2)->default(0);
-            $table->decimal('estoque_minimo', 15, 2)->default(0);
             $table->timestamps();
 
 

@@ -19,7 +19,8 @@ class ItemResource extends JsonResource
             'nome' => $this->nome,
             'categoria_item_id' => $this->categoria_item_id,
             'unidade_medida' => $this->unidade_medida,
-            'perecível' => $this->perecível,
+            'perecivel' => $this->perecivel,
+            'estoque_minimo' => $this->estoque_minimo,
             'ativo' => $this->ativo,
         ];
     }
