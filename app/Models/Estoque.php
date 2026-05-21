@@ -25,6 +25,14 @@ class Estoque extends Model
         'estoque_minimo' => 'decimal:2',
     ];
 
+    protected $appends = ['descricao_completa'];
+
+    public function getDescricaoCompletaAttribute()
+    {
+        $nomeItem = $this->item ? $this->item->nome : 'Item Desconhecido';
+        return "{$nomeItem} - (Saldo: {$this->quantidade_atual})";
+    }
+
     public function item()
     {
         return $this->belongsTo(Item::class);

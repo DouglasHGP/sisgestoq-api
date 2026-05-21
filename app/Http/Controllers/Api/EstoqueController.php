@@ -37,7 +37,7 @@ class EstoqueController extends OrionController
      */
     public function searchableBy(): array
     {
-        return [];
+        return ['item.nome'];
     }
 
     /**

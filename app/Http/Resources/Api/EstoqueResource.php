@@ -17,6 +17,8 @@ class EstoqueResource extends JsonResource
         return [
             'id' => $this->id,
             'item_id' => $this->item_id,
+            'item' => new ItemResource($this->whenLoaded('item')),
+            'descricao_completa' => $this->descricao_completa,
             'quantidade_atual' => $this->quantidade_atual
         ];
     }
