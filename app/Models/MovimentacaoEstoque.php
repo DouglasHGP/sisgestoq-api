@@ -16,7 +16,7 @@ class MovimentacaoEstoque extends Model
     protected $fillable = [
         'organizacao_id',
         'estoque_id',
-        'usuario_id',
+        'user_id',
         'tipo_movimento',
         'quantidade',
         'origem_tipo',
@@ -37,6 +37,6 @@ class MovimentacaoEstoque extends Model
 
     public function operador()
     {
-        return $this->belongsTo(User::class, 'usuario_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

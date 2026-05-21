@@ -107,7 +107,7 @@ class CheckinDonativoController extends Controller
                 MovimentacaoEstoque::create([
                     'organizacao_id' => $organizacaoId,
                     'estoque_id' => $estoque->id,
-                    'usuario_id' => $user->id,
+                    'user_id' => $user->id,
                     'tipo_movimento' => 'ENTRADA',
                     'quantidade' => $itemInput['quantidade_recebida'],
                     'origem_tipo' => 'DONATIVO',

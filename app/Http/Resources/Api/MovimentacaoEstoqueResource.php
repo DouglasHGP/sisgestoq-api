@@ -17,7 +17,7 @@ class MovimentacaoEstoqueResource extends JsonResource
         return [
             'id' => $this->id,
             'estoque_id' => $this->estoque_id,
-            'usuario_id' => $this->usuario_id,
+            'user_id' => $this->user_id,
             'tipo_movimento' => $this->tipo_movimento,
             'quantidade' => $this->quantidade,
             'origem_tipo' => $this->origem_tipo,

@@ -44,7 +44,7 @@ entity PERMISSAO {
 }
 
 entity USUARIO_PERMISSAO {
-    *usuario_id : bigint <<FK>>
+    *user_id : bigint <<FK>>
     *permissao_id : bigint <<FK>>
     --
     concedida_em : timestamp
@@ -54,7 +54,7 @@ entity LOG_AUDITORIA {
     *id : bigint <<PK>>
     --
     organizacao_id : bigint <<FK>>
-    usuario_id : bigint <<FK>>
+    user_id : bigint <<FK>>
     acao : string
     entidade_tipo : string
     entidade_id : bigint
@@ -166,7 +166,7 @@ entity MOVIMENTACAO_ESTOQUE {
     organizacao_id : bigint <<FK>>
     estoque_id : bigint <<FK>>
     item_id : bigint <<FK>>
-    usuario_id : bigint <<FK>>
+    user_id : bigint <<FK>>
     tipo_movimento : string
     origem_tipo : string
     origem_id : bigint

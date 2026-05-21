@@ -12,7 +12,8 @@ use App\Http\Controllers\Api\{
     EstoqueController,
     DonativoController,
     CheckinDonativoController,
-    EntregaController
+    EntregaController,
+    EntregaProcessamentoController
 };
 
 /*
@@ -32,8 +33,10 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('donativos/pendentes', [CheckinDonativoController::class, 'pendentes']);
     Route::get('donativos/{id}/itens-prometidos', [CheckinDonativoController::class, 'itensPrometidos']);
     Route::post('donativos/{id}/checkin', [CheckinDonativoController::class, 'checkin']);
+    Route::post('/entregas/processamento', [EntregaProcessamentoController::class, 'store']);
+
     // O Orion::resource cria automaticamente todas as rotas CRUD (index, store, show, update, destroy)
-    Route::group(['as' => 'api.'], function() {
+    Route::group(['as' => 'api.'], function () {
         Orion::resource('campanhas', CampanhaController::class);
         Orion::resource('doadores', DoadorController::class);
         Orion::resource('beneficiarios', BeneficiarioController::class);
@@ -43,5 +46,4 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Orion::resource('donativos', DonativoController::class);
         Orion::resource('entregas', EntregaController::class);
     });
-
 });

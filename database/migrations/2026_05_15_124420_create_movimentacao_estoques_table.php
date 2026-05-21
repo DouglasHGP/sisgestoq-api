@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
             $table->foreignId('estoque_id')->constrained('estoques')->restrictOnDelete();
-            $table->foreignId('usuario_id')->constrained('users')->restrictOnDelete();
+            $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
             $table->string('tipo_movimento');
             $table->decimal('quantidade', 15, 2);
             $table->string('origem_tipo')->nullable();
@@ -26,7 +26,7 @@ return new class extends Migration
 
             $table->index('organizacao_id');
             $table->index('estoque_id');
-            $table->index('usuario_id');
+            $table->index('user_id');
             $table->index('tipo_movimento');
             $table->index(['origem_tipo', 'origem_id']);
         });

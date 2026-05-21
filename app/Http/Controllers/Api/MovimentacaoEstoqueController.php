@@ -52,7 +52,7 @@ class MovimentacaoEstoqueController extends OrionController
         return [
             'organizacao_id',
             'estoque_id',
-            'usuario_id',
+            'user_id',
             'tipo_movimento',
             'origem_tipo',
             'origem_id',
