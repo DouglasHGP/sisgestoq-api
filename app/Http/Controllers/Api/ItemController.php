@@ -33,6 +33,16 @@ class ItemController extends OrionController
     ];
 
     /**
+     * Relations allowed in ?include=
+     */
+    public function includes(): array
+    {
+        return [
+            'categoria',
+        ];
+    }
+
+    /**
      * Searchable fields
      */
     public function searchableBy(): array
