@@ -33,6 +33,17 @@ class EstoqueController extends OrionController
     ];
 
     /**
+     * Relations allowed in ?include=
+     */
+    public function includes(): array
+    {
+        return [
+            'item',
+            'movimentacoes',
+        ];
+    }
+
+    /**
      * Searchable fields
      */
     public function searchableBy(): array
