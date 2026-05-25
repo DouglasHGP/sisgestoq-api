@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\Donativo;
+use App\Models\DonativoItem;
 use App\Models\Estoque;
 use App\Models\MovimentacaoEstoque;
 use App\Models\LogAuditoria;
@@ -145,5 +146,118 @@ class CheckinDonativoController extends Controller
         });
 
         return response()->json(['message' => 'Check-in realizado com sucesso e estoque atualizado!']);
+    }
+
+    /**
+     * Registra uma doação e realiza o check-in automaticamente
+     */
+    public function checkinImediato(Request $request)
+    {
+        $request->validate([
+            'doador_id' => [
+                'required',
+                'exists:doadores,id'
+            ],
+
+            'observacoes' => [
+                'nullable',
+                'string'
+            ],
+
+            'itens' => [
+                'required',
+                'array',
+                'min:1'
+            ],
+
+            'itens.*.item_id' => [
+                'required',
+                'exists:itens,id'
+            ],
+
+            'itens.*.quantidade' => [
+                'required',
+                'numeric',
+                'min:0.01'
+            ],
+        ]);
+
+        $user = auth()->user();
+
+        /**
+         * Transação principal
+         */
+        $donativo = DB::transaction(function () use ($request, $user) {
+
+            /**
+             * Cria o donativo inicialmente como prometido
+             */
+            $donativo = Donativo::create([
+                'organizacao_id' => $user->organizacao_id,
+                'doador_id' => $request->doador_id,
+                'observacoes' => $request->observacoes,
+                'status' => 'prometido',
+                'data_promessa' => now(),
+            ]);
+
+            /**
+             * Cria os itens do donativo
+             */
+            foreach ($request->itens as $item) {
+
+                DonativoItem::create([
+                    'donativo_id' => $donativo->id,
+                    'item_id' => $item['item_id'],
+                    'quantidade' => $item['quantidade'],
+                ]);
+            }
+
+            return $donativo;
+        });
+
+        /**
+         * Reaproveita o controller já existente
+         */
+        $checkinController = resolve(self::class);
+
+        $payloadCheckin = new Request([
+            'itens' => collect($request->itens)
+                ->map(function ($item) {
+                    return [
+                        'item_id' => $item['item_id'],
+                        'quantidade_recebida' => $item['quantidade'],
+                    ];
+                })
+                ->values()
+                ->toArray()
+        ]);
+
+        /**
+         * Preserva usuário autenticado
+         */
+        $payloadCheckin->setUserResolver(function () use ($user) {
+            return $user;
+        });
+
+        /**
+         * Preserva metadados HTTP da requisição original
+         */
+        $payloadCheckin->server->add([
+            'REMOTE_ADDR' => $request->ip(),
+            'HTTP_USER_AGENT' => $request->userAgent(),
+        ]);
+
+        /**
+         * Executa check-in automático
+         */
+        $checkinController->checkin(
+            $payloadCheckin,
+            $donativo->id
+        );
+
+        return response()->json([
+            'message' => 'Doação recebida e estoque atualizado com sucesso!',
+            'data' => $donativo->fresh(),
+        ]);
     }
 }

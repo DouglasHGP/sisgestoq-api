@@ -34,6 +34,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('donativos/pendentes', [CheckinDonativoController::class, 'pendentes']);
     Route::get('donativos/{id}/itens-prometidos', [CheckinDonativoController::class, 'itensPrometidos']);
     Route::post('donativos/{id}/checkin', [CheckinDonativoController::class, 'checkin']);
+    Route::post('donativos/checkin-imediato', [CheckinDonativoController::class, 'checkinImediato']);
     Route::post('/entregas/processamento', [EntregaProcessamentoController::class, 'store']);
 
     // O Orion::resource cria automaticamente todas as rotas CRUD (index, store, show, update, destroy)
