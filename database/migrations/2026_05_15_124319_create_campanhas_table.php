@@ -18,7 +18,6 @@ return new class extends Migration
             $table->text('descricao')->nullable();
             $table->date('data_inicio');
             $table->date('data_fim');
-            $table->decimal('meta_objetivo', 15, 2);
             $table->boolean('ativo')->default(true);
             $table->timestamps();
 

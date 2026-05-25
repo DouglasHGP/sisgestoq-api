@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\{
     CampanhaController,
     DoadorController,
     BeneficiarioController,
+    CampanhaMetaController,
     CategoriaItemController,
     ItemController,
     EstoqueController,
@@ -40,6 +41,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     // O Orion::resource cria automaticamente todas as rotas CRUD (index, store, show, update, destroy)
     Route::group(['as' => 'api.'], function () {
         Orion::resource('campanhas', CampanhaController::class);
+        Orion::resource('campanha-metas', CampanhaMetaController::class);
         Orion::resource('doadores', DoadorController::class);
         Orion::resource('beneficiarios', BeneficiarioController::class);
         Orion::resource('categoria-itens', CategoriaItemController::class);

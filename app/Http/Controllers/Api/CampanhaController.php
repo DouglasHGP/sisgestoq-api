@@ -28,7 +28,18 @@ class CampanhaController extends OrionController
      */
     protected $with = [
         'organizacao',
+        'metas',
     ];
+
+    /**
+     * Relations allowed in ?include=
+     */
+    public function includes(): array
+    {
+        return [
+            'metas',
+        ];
+    }
 
     /**
      * Searchable fields

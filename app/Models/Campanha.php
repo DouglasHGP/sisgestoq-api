@@ -19,19 +19,51 @@ class Campanha extends Model
         'descricao',
         'data_inicio',
         'data_fim',
-        'meta_objetivo',
         'ativo',
     ];
 
     protected $casts = [
         'data_inicio' => 'date',
         'data_fim' => 'date',
-        'meta_objetivo' => 'decimal:2',
         'ativo' => 'boolean',
     ];
 
+    protected $appends = [
+        'percentual_progresso'
+    ];
+
+    /**
+     * Relacionamento com os Donativos recebidos nesta campanha
+     */
     public function donativos()
     {
         return $this->hasMany(Donativo::class);
+    }
+
+    /**
+     * Relacionamento com as metas específicas por Item/Categoria
+     */
+    public function metas()
+    {
+        return $this->hasMany(CampanhaMeta::class);
+    }
+
+    /**
+     * ASSESSOR: Mede o sucesso geral da campanha consolidando todas as sub-metas
+     */
+    public function getPercentualProgressoAttribute(): float
+    {
+        if (!$this->relationLoaded('metas')) {
+            return 0.00;
+        }
+
+        $totalObjetivo = $this->metas->sum('quantidade_objetivo');
+        $totalAtingido = $this->metas->sum('quantidade_atingida');
+
+        if ($totalObjetivo <= 0) {
+            return 0.00;
+        }
+
+        return round(($totalAtingido / $totalObjetivo) * 100, 2);
     }
 }

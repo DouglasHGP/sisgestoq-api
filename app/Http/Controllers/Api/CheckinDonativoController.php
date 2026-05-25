@@ -10,6 +10,7 @@ use App\Models\DonativoItem;
 use App\Models\Estoque;
 use App\Models\MovimentacaoEstoque;
 use App\Models\LogAuditoria;
+use App\Services\CampanhaService;
 
 class CheckinDonativoController extends Controller
 {
@@ -68,7 +69,10 @@ class CheckinDonativoController extends Controller
         // Iniciando a transação segura
         DB::transaction(function () use ($request, $donativo) {
             $user = auth()->user();
-            $organizacaoId = $user->organizacao_id; // Captura o tenant do usuário logado [cite: 56]
+            $organizacaoId = $user->organizacao_id;
+
+            // Instancia o CampanhaService
+            $campanhaService = app(CampanhaService::class);
 
             foreach ($request->itens as $itemInput) {
 
@@ -116,6 +120,18 @@ class CheckinDonativoController extends Controller
                     'data_movimentacao' => now(),
                     'observacoes' => "Check-in do donativo #{$donativo->id}",
                 ]);
+
+                /**
+                 * Se o donativo estiver vinculado a uma campanha,
+                 * incrementa automaticamente o progresso da meta correspondente!
+                 */
+                if (!empty($donativo->campanha_id)) {
+                    $campanhaService->atualizarProgressoMeta(
+                        (int) $donativo->campanha_id,
+                        (int) $itemInput['item_id'],
+                        (float) $itemInput['quantidade_recebida']
+                    );
+                }
             }
 
             /**
@@ -158,23 +174,23 @@ class CheckinDonativoController extends Controller
                 'required',
                 'exists:doadores,id'
             ],
-
+            'campanha_id' => [
+                'nullable',
+                'exists:campanhas,id'
+            ],
             'observacoes' => [
                 'nullable',
                 'string'
             ],
-
             'itens' => [
                 'required',
                 'array',
                 'min:1'
             ],
-
             'itens.*.item_id' => [
                 'required',
                 'exists:itens,id'
             ],
-
             'itens.*.quantidade' => [
                 'required',
                 'numeric',
@@ -190,11 +206,12 @@ class CheckinDonativoController extends Controller
         $donativo = DB::transaction(function () use ($request, $user) {
 
             /**
-             * Cria o donativo inicialmente como prometido
+             * Cria o donativo inicialmente como prometido, injetando o campanha_id se fornecido
              */
             $donativo = Donativo::create([
                 'organizacao_id' => $user->organizacao_id,
                 'doador_id' => $request->doador_id,
+                'campanha_id' => $request->campanha_id,
                 'observacoes' => $request->observacoes,
                 'status' => 'prometido',
                 'data_promessa' => now(),
@@ -204,7 +221,6 @@ class CheckinDonativoController extends Controller
              * Cria os itens do donativo
              */
             foreach ($request->itens as $item) {
-
                 DonativoItem::create([
                     'donativo_id' => $donativo->id,
                     'item_id' => $item['item_id'],
@@ -249,6 +265,7 @@ class CheckinDonativoController extends Controller
 
         /**
          * Executa check-in automático
+         * Quando este método rodar, ele vai herdar o $donativo->campanha_id que acabamos de salvar.
          */
         $checkinController->checkin(
             $payloadCheckin,
