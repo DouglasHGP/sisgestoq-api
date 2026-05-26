@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('campanha_id')->constrained('campanhas')->cascadeOnDelete();
 
             // Relacionamentos polivalentes e opcionais
-            $table->foreignId('categoria_id')->nullable()->constrained('categoria_itens')->nullOnDelete();
+            $table->foreignId('categoria_item_id')->nullable()->constrained('categoria_itens')->nullOnDelete();
             $table->foreignId('item_id')->nullable()->constrained('itens')->nullOnDelete();
 
             $table->decimal('quantidade_objetivo', 10, 2);

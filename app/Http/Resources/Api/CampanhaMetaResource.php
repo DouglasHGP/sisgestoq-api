@@ -15,7 +15,7 @@ class CampanhaMetaResource extends JsonResource
         return [
             'id'                  => $this->id,
             'campanha_id'         => $this->campanha_id,
-            'categoria_id'        => $this->categoria_id,
+            'categoria_item_id'        => $this->categoria_item_id,
             'item_id'             => $this->item_id,
             'quantidade_objetivo' => $this->quantidade_objetivo,
             'quantidade_atingida' => $this->quantidade_atingida,

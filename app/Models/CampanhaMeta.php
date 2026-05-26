@@ -16,7 +16,7 @@ class CampanhaMeta extends Model
     protected $fillable = [
         'organizacao_id',
         'campanha_id',
-        'categoria_id',
+        'categoria_item_id',
         'item_id',
         'quantidade_objetivo',
         'quantidade_atingida',
@@ -45,7 +45,7 @@ class CampanhaMeta extends Model
 
     public function categoria()
     {
-        return $this->belongsTo(CategoriaItem::class, 'categoria_id');
+        return $this->belongsTo(CategoriaItem::class, 'categoria_item_id');
     }
 
     /**
@@ -58,7 +58,7 @@ class CampanhaMeta extends Model
             return $this->item->nome;
         }
 
-        if ($this->categoria_id && $this->categoria) {
+        if ($this->categoria_item_id && $this->categoria) {
             return "[Categoria] " . $this->categoria->nome;
         }
 

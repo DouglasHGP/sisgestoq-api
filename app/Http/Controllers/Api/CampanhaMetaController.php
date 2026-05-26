@@ -55,7 +55,7 @@ class CampanhaMetaController extends OrionController
             'organizacao_id',
             'campanha_id',
             'item_id',
-            'categoria_id',
+            'categoria_item_id',
         ];
     }
 
