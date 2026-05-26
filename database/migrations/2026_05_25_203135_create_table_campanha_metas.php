@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_campanha_metas', function (Blueprint $table) {
+        Schema::create('campanha_metas', function (Blueprint $table) {
             $table->id();
             $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
             $table->foreignId('campanha_id')->constrained('campanhas')->cascadeOnDelete();
@@ -31,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('table_campanha_metas');
+        Schema::dropIfExists('campanha_metas');
     }
 };

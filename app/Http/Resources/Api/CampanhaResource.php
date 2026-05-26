@@ -16,9 +16,11 @@ class CampanhaResource extends JsonResource
             'id' => $this->id,
             'nome' => $this->nome,
             'descricao' => $this->descricao,
-            'data_inicio' => $this->data_inicio,
-            'data_fim' => $this->data_fim,
+            'data_inicio' => $this->data_inicio?->format('Y-m-d'),
+            'data_fim' => $this->data_fim?->format('Y-m-d'),
             'ativo' => $this->ativo,
+            'percentual_progresso' => $this->percentual_progresso,
+            'metas' => CampanhaMetaResource::collection($this->whenLoaded('metas')),
         ];
     }
 }
