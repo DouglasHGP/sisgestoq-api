@@ -53,17 +53,23 @@ class Campanha extends Model
      */
     public function getPercentualProgressoAttribute(): float
     {
-        if (!$this->relationLoaded('metas')) {
-            return 0.00;
+        if (isset($this->attributes['total_objetivo'])) {
+            $objetivo = (float) $this->attributes['total_objetivo'];
+            $atingido = (float) $this->attributes['total_atingido'] ?? 0;
+
+            return $objetivo <= 0 ? 0.00 : round(($atingido / $objetivo) * 100, 2);
         }
 
-        $totalObjetivo = $this->metas->sum('quantidade_objetivo');
-        $totalAtingido = $this->metas->sum('quantidade_atingida');
+        if ($this->relationLoaded('metas')) {
+            $totalObjetivo = $this->metas->sum('quantidade_objetivo');
+            $totalAtingido = $this->metas->sum('quantidade_atingida');
 
-        if ($totalObjetivo <= 0) {
-            return 0.00;
+            if ($totalObjetivo <= 0) {
+                return 0.00;
+            }
+            return round(($totalAtingido / $totalObjetivo) * 100, 2);
         }
 
-        return round(($totalAtingido / $totalObjetivo) * 100, 2);
+        return 0.00;
     }
 }
