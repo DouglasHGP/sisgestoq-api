@@ -16,4 +16,10 @@ class CampanhaRequest extends Request
             'ativo' => 'sometimes|boolean',
         ];
     }
+    public function messages(): array
+    {
+        return [
+            'data_fim.after_or_equal' => 'A data de término não pode ser anterior à data de início da campanha.',
+        ];
+    }
 }
