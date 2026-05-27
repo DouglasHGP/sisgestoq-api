@@ -5,6 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Models\CampanhaMeta;
 use App\Http\Requests\Api\CampanhaMetaRequest;
 use App\Http\Resources\Api\CampanhaMetaResource;
+use App\Services\CampanhaService;
+use Illuminate\Database\Eloquent\Model;
+use Orion\Http\Requests\Request;
+use Override;
 
 class CampanhaMetaController extends OrionController
 {
@@ -70,5 +74,11 @@ class CampanhaMetaController extends OrionController
             'quantidade_atingida',
             'created_at',
         ];
+    }
+
+    protected function afterStore(Request $request, Model $entity)
+    {
+        /** @var CampanhaMeta $entity */
+        app(CampanhaService::class)->puxarHistoricoDonativosParaMeta($entity);
     }
 }
