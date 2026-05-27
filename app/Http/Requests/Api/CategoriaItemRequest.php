@@ -14,7 +14,7 @@ class CategoriaItemRequest extends Request
 
         return [
             'nome' => [
-                'required',
+                'sometimes',
                 'string',
                 'max:255',
 
