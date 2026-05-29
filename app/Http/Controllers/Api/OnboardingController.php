@@ -25,20 +25,18 @@ class OnboardingController extends Controller
                 'organizacao_id' => $organizacao->id,
                 'name' => $request->input('usuario.name'),
                 'email' => $request->input('usuario.email'),
-                'password' => Hash::make(
-                    $request->input('usuario.password')
-                ),
+                'password' => Hash::make($request->input('usuario.password')),
+                'ativo' => true
             ]);
 
+            auth()->login($usuario);
+
             return [
-                'organizacao' => $organizacao,
                 'usuario' => $usuario,
+                'organizacao' => $organizacao,
             ];
         });
 
-        return response()->json([
-            'message' => 'Organização criada com sucesso.',
-            'data' => $resultado,
-        ], 201);
+        return response()->json($resultado, 201);
     }
 }
