@@ -18,11 +18,8 @@ class UserResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
-
-            'cargo' => $this->cargo,
             'ativo' => $this->ativo,
             'created_at' => $this->created_at,
-
             'organizacao' => new OrganizacaoResource($this->whenLoaded('organizacao')),
         ];
     }
