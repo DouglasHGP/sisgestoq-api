@@ -9,7 +9,7 @@ class EntregaRequest extends Request
     public function commonRules(): array
     {
         return [
-            'beneficiario_id' => 'required|exists:beneficiarios,id',
+            'beneficiario_id' => 'sometimes|exists:beneficiarios,id',
             'user_id' => 'required|exists:users,id',
             'data_entrega' => 'required|date',
             'foto_comprovante_url' => 'nullable|string',

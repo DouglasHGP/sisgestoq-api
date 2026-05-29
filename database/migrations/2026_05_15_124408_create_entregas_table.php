@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('entregas', function (Blueprint $table) {
             $table->id();
             $table->foreignId('organizacao_id')->constrained('organizacoes')->cascadeOnDelete();
-            $table->foreignId('beneficiario_id')->constrained('beneficiarios')->restrictOnDelete();
+            $table->foreignId('beneficiario_id')->nullable()->constrained('beneficiarios')->nullOnDelete();
             $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
             $table->dateTime('data_entrega');
             $table->boolean('has_comprovacao')->default(false);

@@ -17,7 +17,7 @@ class EntregaProcessamentoController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'beneficiario_id' => 'required|exists:beneficiarios,id',
+            'beneficiario_id' => 'nullable|exists:beneficiarios,id',
             'observacoes' => 'nullable|string',
             'itens' => 'required|array|min:1',
 
@@ -29,8 +29,10 @@ class EntregaProcessamentoController extends Controller
 
         $entrega = DB::transaction(function () use ($request, $user) {
 
+            $ehBaixaInterna = is_null($request->beneficiario_id);
+
             // =========================================
-            // CRIA A ENTREGA
+            // CRIA A ENTREGA / BAIXA
             // =========================================
 
             $entrega = Entrega::create([
@@ -84,8 +86,12 @@ class EntregaProcessamentoController extends Controller
                 );
 
                 // =====================================
-                // MOVIMENTAÇÃO DE ESTOQUE
+                // MOVIMENTAÇÃO DE ESTOQUE (TEXTO ADAPTADO)
                 // =====================================
+
+                $descricaoMovimento = $ehBaixaInterna
+                    ? "Baixa Interna/Descarte #{$entrega->id} realizado. Motivo: {$request->observacoes}"
+                    : "Entrega #{$entrega->id} realizada para beneficiário #{$request->beneficiario_id}";
 
                 MovimentacaoEstoque::create([
                     'organizacao_id' => $user->organizacao_id,
@@ -96,18 +102,18 @@ class EntregaProcessamentoController extends Controller
                     'origem_tipo' => 'ENTREGA',
                     'origem_id' => $entrega->id,
                     'data_movimentacao' => now(),
-                    'observacoes' => "Entrega #{$entrega->id} realizada para beneficiário #{$request->beneficiario_id}",
+                    'observacoes' => $descricaoMovimento,
                 ]);
             }
 
             // =========================================
-            // LOG DE AUDITORIA
+            // LOG DE AUDITORIA (AÇÃO ADAPTADA)
             // =========================================
 
             LogAuditoria::create([
                 'organizacao_id' => $user->organizacao_id,
                 'user_id' => $user->id,
-                'acao' => 'ENTREGA_REALIZADA',
+                'acao' => $ehBaixaInterna ? 'BAIXA_ESTOQUE_INTERNA' : 'ENTREGA_REALIZADA',
                 'entidade_tipo' => 'entregas',
                 'entidade_id' => $entrega->id,
                 'dados_anteriores' => null,
@@ -120,8 +126,12 @@ class EntregaProcessamentoController extends Controller
             return $entrega;
         });
 
+        $mensagemSucesso = is_null($entrega->beneficiario_id)
+            ? 'Baixa de estoque processada com sucesso.'
+            : 'Entrega processada com sucesso.';
+
         return response()->json([
-            'message' => 'Entrega processada com sucesso.',
+            'message' => $mensagemSucesso,
             'data' => $entrega->load([
                 'beneficiario',
                 'operador',
