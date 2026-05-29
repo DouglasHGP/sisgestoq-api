@@ -18,7 +18,7 @@ class UserRequest extends Request
     {
         return [
             'email' => 'required|string|email:rfc,dns|max:255|unique:users,email',
-            'password' => 'required|string|min:6',
+            'password' => 'required|min:6|confirmed'
         ];
     }
 
@@ -26,7 +26,7 @@ class UserRequest extends Request
     {
         return [
             'email' => 'required|string|email:rfc,dns|max:255|unique:users,email,' . $this->route('usuario'),
-            'password' => 'nullable|string|min:6',
+            'password' => 'nullable|min:6|confirmed'
         ];
     }
 }

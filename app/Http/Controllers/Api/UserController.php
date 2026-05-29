@@ -41,7 +41,6 @@ class UserController extends OrionController
         return [
             'name',
             'email',
-            'cargo',
         ];
     }
 
@@ -51,7 +50,6 @@ class UserController extends OrionController
     public function filterableBy(): array
     {
         return [
-            'cargo',
             'ativo',
         ];
     }
@@ -69,6 +67,9 @@ class UserController extends OrionController
         ];
     }
 
+    /**
+     * Restringe listagem ao tenant autenticado
+     */
     protected function buildIndexFetchQuery(Request $request, array $requestedRelations): Builder
     {
         return parent::buildIndexFetchQuery($request, $requestedRelations)
@@ -76,28 +77,45 @@ class UserController extends OrionController
             ->orderBy('name');
     }
 
-    protected function afterStore(Request $request, Model $entity)
+    /**
+     * Restringe operações unitárias ao tenant autenticado
+     */
+    protected function buildFetchQuery(Request $request, array $requestedRelations): Builder
     {
-        $request->merge([
-            'organizacao_id' => auth()->user()->organizacao_id,
-        ]);
+        return parent::buildFetchQuery($request, $requestedRelations)
+            ->where('organizacao_id', auth()->user()->organizacao_id);
     }
 
-    protected function beforeUpdate(Request $request, $user)
+    /**
+     * Injeta automaticamente a organização do usuário autenticado
+     */
+    protected function beforeStore(Request $request, Model $entity)
     {
-        abort_unless(
-            $user->organizacao_id === auth()->user()->organizacao_id,
-            403
-        );
+        /** @var User $entity */
+
+        $entity->organizacao_id = auth()->user()->organizacao_id;
     }
 
+    /**
+     * Atualiza senha apenas quando preenchida
+     * O cast "hashed" da model faz o hash automaticamente
+     */
+    protected function beforeSave(Request $request, Model $entity)
+    {
+        /** @var User $entity */
+
+        if ($request->filled('password')) {
+            $entity->password = $request->password;
+        } else {
+            unset($entity->password);
+        }
+    }
+
+    /**
+     * Impede exclusão do próprio usuário autenticado
+     */
     protected function beforeDestroy(Request $request, $user)
     {
-        abort_unless(
-            $user->organizacao_id === auth()->user()->organizacao_id,
-            403
-        );
-
         if ($user->id === auth()->id()) {
             abort(422, 'Você não pode remover seu próprio usuário.');
         }
