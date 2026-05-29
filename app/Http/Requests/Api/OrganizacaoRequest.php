@@ -7,40 +7,32 @@ use Orion\Http\Requests\Request;
 class OrganizacaoRequest extends Request
 {
     /**
-     * Regras aplicadas de forma comum tanto na criação quanto na edição
+     * Regras compartilhadas entre criação e edição
      */
     public function commonRules(): array
     {
         return [
             'nome' => 'required|string|max:255',
-            'telefone' => 'nullable|string|max:20',
         ];
     }
 
     /**
-     * Regras aplicadas EXCLUSIVAMENTE no momento da criação (Store)
-     * Perfeito para o nosso Onboarding, pois o usuário só é enviado na criação!
+     * Regras exclusivas da criação
      */
     public function storeRules(): array
     {
         return [
-            // O documento (CNPJ/Registro) precisa ser único na criação
-            'documento' => 'required|string|unique:organizacoes,documento',
-            'usuario' => 'required|array',
-            'usuario.name' => 'required|string|max:255',
-            'usuario.email' => 'required|email|unique:users,email',
-            'usuario.password' => 'required|string|min:6|confirmed', // Exige password_confirmation
+            'documento' => 'required|string|max:30|unique:organizacoes,documento',
         ];
     }
 
     /**
-     * Regras aplicadas EXCLUSIVAMENTE na edição (Update)
+     * Regras exclusivas da edição
      */
     public function updateRules(): array
     {
         return [
-            // Na edição, permite o documento atual ignorando a si mesmo na regra unique
-            'documento' => 'required|string|unique:organizacoes,documento,' . $this->route('organizacao'),
+            'documento' => 'required|string|max:30|unique:organizacoes,documento,' . $this->route('organizacao'),
         ];
     }
 }
