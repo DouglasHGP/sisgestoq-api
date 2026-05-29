@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\OnboardingRequest;
 use App\Models\Organizacao;
 use App\Models\User;
+use App\Services\OrganizacaoBootstrapService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -29,8 +30,10 @@ class OnboardingController extends Controller
                 'ativo' => true
             ]);
 
-            auth()->login($usuario);
+            app(OrganizacaoBootstrapService::class)
+                ->inicializar($organizacao);
 
+            auth()->login($usuario);
             return [
                 'usuario' => $usuario,
                 'organizacao' => $organizacao,
