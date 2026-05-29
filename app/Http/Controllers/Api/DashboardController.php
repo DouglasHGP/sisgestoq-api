@@ -26,7 +26,7 @@ class DashboardController extends Controller
         // Campanhas ativas hoje
         $campanhasAtivas = DB::table('campanhas')
             ->where('organizacao_id', $orgId)
-            ->where('status', 'ativa') // ou o status correspondente
+            ->where('ativo', true)
             ->count();
 
         // Quantidade de itens que operam abaixo do estoque mínimo
@@ -37,12 +37,11 @@ class DashboardController extends Controller
             ->count();
 
         // Entradas de donativos nos últimos 30 dias
-        $doacoesMes = (float) DB::table('donativo_itens')
-            ->join('donativos', 'donativos.id', '=', 'donativo_itens.donativo_id')
-            ->where('donativos.organizacao_id', $orgId)
-            ->where('donativos.status', 'Recebido')
-            ->where('donativos.created_at', '>=', now()->subDays(30))
-            ->sum('donativo_itens.quantidade');
+        $doacoesMes = (float) DB::table('movimentacao_estoques')
+            ->where('organizacao_id', $orgId)
+            ->where('tipo_movimento', 'ENTRADA')
+            ->where('data_movimentacao', '>=', now()->subDays(30)) // 🎯 Direto no carimbo físico da entrada
+            ->sum('quantidade');
 
         // ========================================================
         // 2. GRÁFICO: ENTRADAS VS SAÍDAS (ÚLTIMOS 6 MESES)

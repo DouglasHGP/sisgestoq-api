@@ -8,7 +8,6 @@ use App\Http\Resources\Api\CampanhaMetaResource;
 use App\Services\CampanhaService;
 use Illuminate\Database\Eloquent\Model;
 use Orion\Http\Requests\Request;
-use Override;
 
 class CampanhaMetaController extends OrionController
 {
