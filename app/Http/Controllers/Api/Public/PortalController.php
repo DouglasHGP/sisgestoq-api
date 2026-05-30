@@ -39,8 +39,7 @@ class PortalController extends Controller
             ->where('ativo', true)
             ->with([
                 'organizacao',
-                'metas.item',
-                'metas.categoria',
+                'metas.item.categoria',
             ])
             ->orderBy('data_fim')
             ->limit(6)
@@ -48,31 +47,57 @@ class PortalController extends Controller
 
         $campanhasFormatadas = $campanhas->map(function ($campanha) {
 
-            $categorias = $campanha->metas
-                ->map(function ($meta) {
+            $itensDetalhados = $campanha->metas->map(function ($meta) {
+                $nomeItem = $meta->item ? $meta->item->nome : 'Item não identificado';
+                $unidade = $meta->item ? $meta->item->unidade_medida : 'un';
 
-                    $nome = $meta->item
-                        ? $meta->item->nome
-                        : optional($meta->categoria)->nome;
+                $metaQuantidade = (float) $meta->quantidade_objetivo;
+                $atualQuantidade = (float) $meta->quantidade_atingida;
 
-                    $unidade = $meta->item ? $meta->item->unidade_medida : 'un';
+                $porcentagem = $metaQuantidade > 0
+                    ? round(($atualQuantidade / $metaQuantidade) * 100)
+                    : 0;
 
-                    $metaQuantidade = (float) $meta->quantidade_objetivo;
-                    $atualQuantidade = (float) $meta->quantidade_atingida;
+                $nomeCategoria = $meta->item && $meta->item->categoria
+                    ? $meta->item->categoria->nome
+                    : 'Diversos';
 
-                    $porcentagem = $metaQuantidade > 0
-                        ? round(($atualQuantidade / $metaQuantidade) * 100)
-                        : 0;
+                return [
+                    'nome' => $nomeItem,
+                    'unidade' => $unidade,
+                    'meta' => $metaQuantidade,
+                    'atual' => $atualQuantidade,
+                    'porcentagem' => min($porcentagem, 100),
+                    'categoria_nome' => $nomeCategoria,
+                ];
+            });
 
-                    return [
-                        'nome' => $nome,
-                        'unidade' => $unidade,
-                        'meta' => $metaQuantidade,
-                        'atual' => $atualQuantidade,
-                        'porcentagem' => min($porcentagem, 100),
+            $categoriasAgrupadas = [];
+
+            foreach ($itensDetalhados as $item) {
+                $cat = $item['categoria_nome'];
+
+                if (!isset($categoriasAgrupadas[$cat])) {
+                    $categoriasAgrupadas[$cat] = [
+                        'nome' => $cat,
+                        'meta' => 0,
+                        'atual' => 0,
                     ];
-                })
-                ->values();
+                }
+
+                $categoriasAgrupadas[$cat]['meta'] += $item['meta'];
+                $categoriasAgrupadas[$cat]['atual'] += $item['atual'];
+            }
+
+            $categoriasFormatadas = array_map(function ($categoria) {
+                $porcentagem = $categoria['meta'] > 0
+                    ? round(($categoria['atual'] / $categoria['meta']) * 100)
+                    : 0;
+
+                $categoria['porcentagem'] = min($porcentagem, 100);
+                return $categoria;
+            }, array_values($categoriasAgrupadas));
+
 
             // Pega a organização vinculada
             $org = $campanha->organizacao;
@@ -85,7 +110,9 @@ class PortalController extends Controller
                     ? $campanha->data_fim->format('d/m/Y')
                     : 'Contínuo',
                 'percentual_progresso' => $campanha->percentual_progresso,
-                'metas' => $categorias,
+
+                'categorias' => $categoriasFormatadas,
+                'itens' => $itensDetalhados->values()->all(),
 
                 'organizacao' => [
                     'nome' => $org ? $org->nome : 'Instituição Parceira',
