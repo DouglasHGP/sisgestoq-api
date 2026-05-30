@@ -14,6 +14,9 @@ return new class extends Migration
         Schema::create('organizacoes', function (Blueprint $table) {
             $table->id();
             $table->string('nome');
+            $table->string('endereco')->nullable();
+            $table->string('telefone')->nullable();
+            $table->string('chave_pix')->nullable();
             $table->string('documento')->unique();
             $table->boolean('ativo')->default(true);
             $table->timestamps();

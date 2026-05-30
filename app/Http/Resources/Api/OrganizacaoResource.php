@@ -17,6 +17,9 @@ class OrganizacaoResource extends JsonResource
         return [
             'id' => $this->id,
             'nome' => $this->nome,
+            'endereco' => $this->endereco,
+            'telefone' => $this->telefone,
+            'chave_pix' => $this->chave_pix,
             'documento' => $this->documento,
             'ativo' => $this->ativo,
         ];

@@ -13,6 +13,9 @@ class Organizacao extends Model
 
     protected $fillable = [
         'nome',
+        'endereco',
+        'telefone',
+        'chave_pix',
         'documento',
         'ativo'
     ];

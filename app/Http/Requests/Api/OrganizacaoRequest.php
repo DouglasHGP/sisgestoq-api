@@ -13,6 +13,9 @@ class OrganizacaoRequest extends Request
     {
         return [
             'nome' => 'required|string|max:255',
+            'endereco' => 'nullable|string',
+            'telefone' => 'nullable|string',
+            'chave_pix' => 'nullable|string',
         ];
     }
 
