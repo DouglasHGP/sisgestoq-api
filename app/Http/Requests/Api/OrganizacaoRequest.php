@@ -35,7 +35,7 @@ class OrganizacaoRequest extends Request
     public function updateRules(): array
     {
         return [
-            'documento' => 'required|string|max:30|unique:organizacoes,documento,' . $this->route('organizacao'),
+            'documento' => 'sometimes|string|max:30',
         ];
     }
 }
