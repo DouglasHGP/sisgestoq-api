@@ -47,4 +47,9 @@ class User extends Authenticatable
         'password' => 'hashed',
         'ativo' => 'boolean',
     ];
+
+    public function organizacao()
+    {
+        return $this->belongsTo(Organizacao::class);
+    }
 }

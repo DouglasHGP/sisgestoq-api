@@ -30,7 +30,7 @@ use App\Http\Controllers\Api\Public\PortalController;
 */
 
 Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
-    return $request->user();
+    return $request->user()->load('organizacao');
 });
 
 /*
