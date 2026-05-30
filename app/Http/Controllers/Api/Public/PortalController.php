@@ -31,14 +31,14 @@ class PortalController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | Campanhas Ativas
+        | Campanhas Ativas com Vínculo Institucional
         |--------------------------------------------------------------------------
         */
 
         $campanhas = Campanha::query()
             ->where('ativo', true)
             ->with([
-                'metas',
+                'organizacao',
                 'metas.item',
                 'metas.categoria',
             ])
@@ -55,7 +55,7 @@ class PortalController extends Controller
                         ? $meta->item->nome
                         : optional($meta->categoria)->nome;
 
-                    $unidade = $meta->item->unidade_medida;
+                    $unidade = $meta->item ? $meta->item->unidade_medida : 'un';
 
                     $metaQuantidade = (float) $meta->quantidade_objetivo;
                     $atualQuantidade = (float) $meta->quantidade_atingida;
@@ -74,6 +74,9 @@ class PortalController extends Controller
                 })
                 ->values();
 
+            // Pega a organização vinculada
+            $org = $campanha->organizacao;
+
             return [
                 'id' => $campanha->id,
                 'nome' => $campanha->nome,
@@ -83,6 +86,13 @@ class PortalController extends Controller
                     : 'Contínuo',
                 'percentual_progresso' => $campanha->percentual_progresso,
                 'metas' => $categorias,
+
+                'organizacao' => [
+                    'nome' => $org ? $org->nome : 'Instituição Parceira',
+                    'telefone' => $org && isset($org->telefone) ? $org->telefone : '- - -',
+                    'endereco' => $org && isset($org->endereco) ? $org->endereco : 'Consulte a instituição para entrega física.',
+                    'chave_pix' => $org && isset($org->chave_pix) ? $org->chave_pix : 'Invisível ou não informada',
+                ]
             ];
         });
 
