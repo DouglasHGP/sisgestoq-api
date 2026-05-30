@@ -3,60 +3,70 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use App\Models\Campanha;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $user = auth()->user();
-        $orgId = $user->organizacao_id;
+        $orgId = auth()->user()->organizacao_id;
 
-        // ========================================================
-        // 1. CARDS DE IMPACTO (KPIs)
-        // ========================================================
+        /*
+        |--------------------------------------------------------------------------
+        | KPIs
+        |--------------------------------------------------------------------------
+        */
 
-        // Total físico atual em estoque
         $totalEstoque = (float) DB::table('estoques')
             ->where('organizacao_id', $orgId)
             ->sum('quantidade_atual');
 
-        // Campanhas ativas hoje
-        $campanhasAtivas = DB::table('campanhas')
+        $campanhasAtivas = Campanha::query()
             ->where('organizacao_id', $orgId)
             ->where('ativo', true)
             ->count();
 
-        // Quantidade de itens que operam abaixo do estoque mínimo
         $itensCriticos = DB::table('estoques')
             ->join('itens', 'itens.id', '=', 'estoques.item_id')
             ->where('estoques.organizacao_id', $orgId)
             ->whereRaw('estoques.quantidade_atual < itens.estoque_minimo')
             ->count();
 
-        // Entradas de donativos nos últimos 30 dias
         $doacoesMes = (float) DB::table('movimentacao_estoques')
             ->where('organizacao_id', $orgId)
             ->where('tipo_movimento', 'ENTRADA')
-            ->where('data_movimentacao', '>=', now()->subDays(30)) // 🎯 Direto no carimbo físico da entrada
+            ->where('data_movimentacao', '>=', now()->subDays(30))
             ->sum('quantidade');
 
-        // ========================================================
-        // 2. GRÁFICO: ENTRADAS VS SAÍDAS (ÚLTIMOS 6 MESES)
-        // ========================================================
+        /*
+        |--------------------------------------------------------------------------
+        | Fluxo de Estoque
+        |--------------------------------------------------------------------------
+        */
+
         $fluxoMensal = $this->getFluxoEstoqueSeisMeses($orgId);
 
-        // ========================================================
-        // 3. RANKING DE CAMPANHAS E SEUS PROGRESSOS
-        // ========================================================
-        $rankingCampanhas = DB::table('campanhas')
+        /*
+        |--------------------------------------------------------------------------
+        | Ranking de Campanhas
+        |--------------------------------------------------------------------------
+        */
+
+        $rankingCampanhas = Campanha::query()
             ->where('organizacao_id', $orgId)
-            ->select('id', 'nome', 'progresso_global', 'status')
-            ->orderBy('progresso_global', 'desc')
-            ->limit(5)
-            ->get();
+            ->with('metas')
+            ->get()
+            ->sortByDesc(fn($campanha) => $campanha->percentual_progresso)
+            ->take(5)
+            ->values()
+            ->map(fn($campanha) => [
+                'id' => $campanha->id,
+                'nome' => $campanha->nome,
+                'percentual_progresso' => $campanha->percentual_progresso,
+                'ativo' => $campanha->ativo,
+            ]);
 
         return response()->json([
             'kpis' => [
@@ -66,21 +76,22 @@ class DashboardController extends Controller
                 'doacoes_mes' => $doacoesMes,
             ],
             'grafico_fluxo' => $fluxoMensal,
-            'ranking_campanhas' => $rankingCampanhas
+            'ranking_campanhas' => $rankingCampanhas,
         ]);
     }
 
-    private function getFluxoEstoqueSeisMeses($orgId)
+    private function getFluxoEstoqueSeisMeses(int $orgId): array
     {
         $meses = [];
         $entradas = [];
         $saidas = [];
 
         for ($i = 5; $i >= 0; $i--) {
-            $data = Carbon::now()->subMonths($i);
-            $meses[] = $data->translatedFormat('M'); // Jan, Fev, Mar...
 
-            // Soma entradas na tabela de movimentações desse mês
+            $data = Carbon::now()->subMonths($i);
+
+            $meses[] = ucfirst($data->translatedFormat('M'));
+
             $totalEntrada = DB::table('movimentacao_estoques')
                 ->where('organizacao_id', $orgId)
                 ->where('tipo_movimento', 'ENTRADA')
@@ -88,7 +99,6 @@ class DashboardController extends Controller
                 ->whereYear('data_movimentacao', $data->year)
                 ->sum('quantidade');
 
-            // Soma saídas (Entregas e Baixas Internas)
             $totalSaida = DB::table('movimentacao_estoques')
                 ->where('organizacao_id', $orgId)
                 ->where('tipo_movimento', 'SAIDA')

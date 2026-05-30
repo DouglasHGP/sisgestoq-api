@@ -55,6 +55,8 @@ class PortalController extends Controller
                         ? $meta->item->nome
                         : optional($meta->categoria)->nome;
 
+                    $unidade = $meta->item->unidade_medida;
+
                     $metaQuantidade = (float) $meta->quantidade_objetivo;
                     $atualQuantidade = (float) $meta->quantidade_atingida;
 
@@ -64,6 +66,7 @@ class PortalController extends Controller
 
                     return [
                         'nome' => $nome,
+                        'unidade' => $unidade,
                         'meta' => $metaQuantidade,
                         'atual' => $atualQuantidade,
                         'porcentagem' => min($porcentagem, 100),
