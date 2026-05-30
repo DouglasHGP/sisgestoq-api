@@ -17,4 +17,15 @@ class DonativoRequest extends Request
             'data_recebimento' => 'nullable|date|after_or_equal:data_promessa',
         ];
     }
+
+    public function messages() {
+        return [
+            'doador_id.required' => 'O doador é obrigatório.',
+            'doador_id.exists' => 'O doador informado nao foi encontrado.',
+            'campanha_id.required' => 'A campanha é obrigatória.',
+            'campanha_id.exists' => 'A campanha informada nao foi encontrada.',
+            'data_promessa.required' => 'A data de promessa é obrigatória.',
+            'data_recebimento.after_or_equal' => 'A data de recebimento nao pode ser anterior ao dia de promessa.',
+        ];
+    }
 }

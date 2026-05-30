@@ -16,4 +16,13 @@ class DoadorRequest extends Request
             'telefone' => 'nullable|string',
         ];
     }
+
+    public function messages()
+    {
+        return [
+            'nome.required' => 'O nome do doador é obrigatório.',
+            'documento.required' => 'O documento do doador é obrigatório.',
+            'tipo.required' => 'O tipo do doador é obrigatório.',
+        ];
+    }
 }

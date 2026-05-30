@@ -20,6 +20,9 @@ class CampanhaRequest extends Request
     {
         return [
             'data_fim.after_or_equal' => 'A data de término não pode ser anterior à data de início da campanha.',
+            'data_fim.required' => 'A data de término é obrigatória.',
+            'data_inicio.required' => 'A data de início é obrigatória.',
+            'nome.required' => 'O nome da campanha é obrigatório.',
         ];
     }
 }

@@ -13,4 +13,12 @@ class EstoqueRequest extends Request
             'quantidade_atual' => 'required|numeric|min:0',
         ];
     }
+
+    public function messages() {
+        return [
+            'item_id.required' => 'O item é obrigatório.',
+            'item_id.exists' => 'O item informado nao foi encontrado.',
+            'quantidade_atual.required' => 'A quantidade atual é obrigatória.',
+        ];
+    }
 }

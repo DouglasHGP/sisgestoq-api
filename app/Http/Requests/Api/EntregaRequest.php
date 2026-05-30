@@ -16,4 +16,13 @@ class EntregaRequest extends Request
             'assinatura_base64' => 'nullable|string',
         ];
     }
+
+        public function messages()
+    {
+        return [
+            'user_id.required' => 'O entregador é obrigatório.',
+            'user_id.exists' => 'O entregador informado nao foi encontrado.',
+            'data_entrega.required' => 'A data de entrega é obrigatória.',
+        ];
+    }
 }
