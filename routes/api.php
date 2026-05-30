@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\{
     UserController,
     OnboardingController
 };
+use App\Http\Controllers\Api\Public\PortalController;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,7 +38,7 @@ Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
 | Rotas Públicas
 |--------------------------------------------------------------------------
 */
-
+Route::get('public/portal-dados', [PortalController::class, 'dadosIniciais']);
 Route::post('/onboarding', [OnboardingController::class, 'store']);
 
 /*
