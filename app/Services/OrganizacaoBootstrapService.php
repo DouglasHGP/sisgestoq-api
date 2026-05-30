@@ -28,10 +28,16 @@ class OrganizacaoBootstrapService
                 ['nome' => 'Lenço Umedecido', 'unidade_medida' => 'UN'],
             ],
 
+            'Calçados' => [
+                ['nome' => 'Sapato', 'unidade_medida' => 'UN'],
+                ['nome' => 'Sandalia', 'unidade_medida' => 'UN'],
+            ],
+
             'Roupas' => [
                 ['nome' => 'Camiseta', 'unidade_medida' => 'UN'],
                 ['nome' => 'Calça', 'unidade_medida' => 'UN'],
                 ['nome' => 'Jaqueta', 'unidade_medida' => 'UN'],
+                ['nome' => 'Vestido', 'unidade_medida' => 'UN'],
             ],
 
             'Limpeza' => [
@@ -52,13 +58,25 @@ class OrganizacaoBootstrapService
             'Alimentos' => [
                 ['nome' => 'Arroz', 'unidade_medida' => 'KG'],
                 ['nome' => 'Feijão', 'unidade_medida' => 'KG'],
-                ['nome' => 'Macarrão', 'unidade_medida' => 'UN'],
-                ['nome' => 'Óleo', 'unidade_medida' => 'UN'],
+                ['nome' => 'Macarrão', 'unidade_medida' => 'PCT 500'],
+                ['nome' => 'Farinha', 'unidade_medida' => 'KG'],
+                ['nome' => 'Bolacha', 'unidade_medida' => 'UN'],
                 ['nome' => 'Açúcar', 'unidade_medida' => 'KG'],
                 ['nome' => 'Sal', 'unidade_medida' => 'KG'],
+                ['nome' => 'Óleo', 'unidade_medida' => 'UN'],
                 ['nome' => 'Leite', 'unidade_medida' => 'L'],
-                ['nome' => 'Farinha', 'unidade_medida' => 'KG'],
-                ['nome' => 'Café', 'unidade_medida' => 'UN'],
+                ['nome' => 'Café', 'unidade_medida' => 'PCT 500'],
+                ['nome' => 'Queijo', 'unidade_medida' => 'KG'],
+                ['nome' => 'Ovo', 'unidade_medida' => 'CX 12'],
+                ['nome' => 'Verduras', 'unidade_medida' => 'KG'],
+                ['nome' => 'Legumes', 'unidade_medida' => 'KG'],
+                ['nome' => 'Temperos ervas', 'unidade_medida' => 'PCT 250'],
+                ['nome' => 'Temperos prontos', 'unidade_medida' => 'UN'],
+                ['nome' => 'Carne (picadinho)', 'unidade_medida' => 'UN'],
+                ['nome' => 'Frango', 'unidade_medida' => 'KG'],
+                ['nome' => 'Salsicha', 'unidade_medida' => 'KG'],
+                ['nome' => 'Refrigerante', 'unidade_medida' => 'L'],
+                ['nome' => 'Sucos', 'unidade_medida' => 'L'],
             ]
         ];
 
