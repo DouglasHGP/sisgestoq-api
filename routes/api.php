@@ -79,6 +79,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
         Orion::resource('usuarios', UserController::class);
 
+        Route::post('campanhas/{id}/clonar', [CampanhaController::class, 'clonar']);
+
         Orion::resource('campanhas', CampanhaController::class);
 
         Orion::resource('campanha-metas', CampanhaMetaController::class);

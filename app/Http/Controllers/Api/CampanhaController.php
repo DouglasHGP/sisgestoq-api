@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Models\Campanha;
 use App\Http\Requests\Api\CampanhaRequest;
 use App\Http\Resources\Api\CampanhaResource;
-use Illuminate\Database\Eloquent\Builder; // 🌟 IMPORTANTE: Adicionado para a IDE reconhecer o Builder
-use Orion\Http\Requests\Request; // 🌟 IMPORTANTE: Adicionado para o type-hint do Request do Orion bater certinho
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
+use Orion\Http\Requests\Request;
+use Illuminate\Support\Facades\DB;
 
 class CampanhaController extends OrionController
 {
@@ -100,5 +102,38 @@ class CampanhaController extends OrionController
             'data_fim',
             'created_at',
         ];
+    }
+
+    public function clonar(int $id): JsonResponse
+    {
+        $campanhaOriginal = Campanha::query()
+            ->where('organizacao_id', auth()->user()->organizacao_id)
+            ->with('metas')
+            ->findOrFail($id);
+
+        $novaCampanha = DB::transaction(function () use ($campanhaOriginal) {
+
+            $cloneCampanha = $campanhaOriginal->replicate();
+
+            $cloneCampanha->nome = $campanhaOriginal->nome . ' (Cópia)';
+            $cloneCampanha->ativo = false;
+            $cloneCampanha->organizacao_id = auth()->user()->organizacao_id;
+
+            $cloneCampanha->save();
+
+            foreach ($campanhaOriginal->metas as $meta) {
+                $cloneMeta = $meta->replicate();
+                $cloneMeta->campanha_id = $cloneCampanha->id;
+                $cloneMeta->quantidade_atingida = 0;
+                $cloneMeta->save();
+            }
+
+            return $cloneCampanha;
+        });
+
+        return response()->json([
+            'message' => 'Campanha clonada com sucesso!',
+            'data' => $novaCampanha
+        ]);
     }
 }
