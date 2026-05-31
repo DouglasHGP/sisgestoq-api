@@ -49,29 +49,17 @@ Route::post('/onboarding', [OnboardingController::class, 'store']);
 
 Route::middleware(['auth:sanctum'])->group(function () {
 
+    Route::get('dashboard', [DashboardController::class, 'index']);
+
     Route::get('donativos/pendentes', [CheckinDonativoController::class, 'pendentes']);
 
-    Route::get(
-        'donativos/{id}/itens-prometidos',
-        [CheckinDonativoController::class, 'itensPrometidos']
-    );
+    Route::get('donativos/{id}/itens-prometidos', [CheckinDonativoController::class, 'itensPrometidos']);
 
-    Route::post(
-        'donativos/{id}/checkin',
-        [CheckinDonativoController::class, 'checkin']
-    );
+    Route::post('donativos/{id}/checkin', [CheckinDonativoController::class, 'checkin']);
 
-    Route::post(
-        'donativos/checkin-imediato',
-        [CheckinDonativoController::class, 'checkinImediato']
-    );
+    Route::post('donativos/checkin-imediato', [CheckinDonativoController::class, 'checkinImediato']);
 
-    Route::post(
-        '/entregas/processamento',
-        [EntregaProcessamentoController::class, 'store']
-    );
-
-    Route::get('dashboard', [DashboardController::class, 'index']);
+    Route::post('/entregas/processamento', [EntregaProcessamentoController::class, 'store']);
 
     Route::group(['as' => 'api.'], function () {
 
