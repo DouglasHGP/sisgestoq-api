@@ -39,8 +39,7 @@ Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
 |--------------------------------------------------------------------------
 */
 Route::get('public/portal-dados', [PortalController::class, 'dadosIniciais']);
-Route::post('/onboarding', [OnboardingController::class, 'store']);
-
+Route::post('/onboarding', [OnboardingController::class, 'store'])->withoutMiddleware([\Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,]);
 /*
 |--------------------------------------------------------------------------
 | Rotas Protegidas
