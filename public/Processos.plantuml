@@ -1,0 +1,42 @@
+@startuml
+skinparam theme vori
+skinparam ActivityFontSize 12
+
+title Fluxo Metodológico Aplicado - SisGestoQ
+
+start
+
+:Diagnóstico das Ações Sociais\nna Região Metropolitana de Belém;
+
+:Identificação de Problemas\nna Gestão de Donativos\n(Planilhas, Controle Manual,\nBaixa Transparência);
+
+:Levantamento das Necessidades\nde Gestores, Voluntários e Doadores;
+
+:Modelagem da Solução;
+
+:Desenvolvimento do SisGestoQ;
+
+repeat
+
+:Validação com Dados Reais\n(Cestas Básicas,\nEBF e Missão Marajó);
+
+if (Atende às necessidades\nidentificadas?) then (Sim)
+
+:Disponibilização da Plataforma;
+
+:Maior Transparência\nnas Campanhas;
+
+:Melhoria do Controle\nLogístico;
+
+:Fortalecimento das Ações\nHumanitárias;
+
+stop
+
+else (Não)
+
+:Refinamento da Solução;
+
+endif
+
+
+@enduml
