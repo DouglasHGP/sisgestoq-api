@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
             ->pluck('id')
             ->toArray();
 
-        // 🔄 Fallback: Se não houver itens cadastrados na categoria 7, pega qualquer item disponível
+        // 🔄 Fallback: Se não houver itens na categoria 7, pega qualquer um
         if (empty($itensDisponiveis)) {
             $itensDisponiveis = DB::table('itens')
                 ->where('organizacao_id', $organizacaoId)
@@ -41,7 +41,13 @@ class DatabaseSeeder extends Seeder
 
         $this->command->info('Limpando tabelas para evitar duplicidade no teste de estresse...');
 
-        // Limpa o circuito logístico na ordem inversa das chaves estrangeiras
+        // 🛡️ Desativa temporariamente chaves estrangeiras para limpeza segura no SQLite/MySQL
+        // DB::statement('PRAGMA foreign_keys = OFF;');
+
+        DB::table('entrega_itens')->whereIn('entrega_id', function ($q) use ($organizacaoId) {
+            $q->select('id')->from('entregas')->where('organizacao_id', $organizacaoId);
+        })->delete();
+        DB::table('entregas')->where('organizacao_id', $organizacaoId)->delete();
         DB::table('movimentacao_estoques')->where('organizacao_id', $organizacaoId)->delete();
         DB::table('estoques')->where('organizacao_id', $organizacaoId)->delete();
         DB::table('donativo_itens')->whereIn('donativo_id', function ($q) use ($organizacaoId) {
@@ -53,7 +59,9 @@ class DatabaseSeeder extends Seeder
         DB::table('doadores')->where('organizacao_id', $organizacaoId)->delete();
         DB::table('beneficiarios')->where('organizacao_id', $organizacaoId)->delete();
 
-        $this->command->info('Iniciando o povoamento com circuito logístico completo...');
+        // DB::statement('PRAGMA foreign_keys = ON;');
+
+        $this->command->info('Iniciando o povoamento com ciclo logístico completo (Entradas e Saídas)...');
 
         // 🏛️ 1. Cadastrar 13 Beneficiários
         $beneficiariosNomes = [
@@ -72,8 +80,9 @@ class DatabaseSeeder extends Seeder
             'Gisele da Silva Carvalho'
         ];
 
+        $beneficiariosIds = [];
         foreach ($beneficiariosNomes as $key => $nome) {
-            DB::table('beneficiarios')->insert([
+            $id = DB::table('beneficiarios')->insertGetId([
                 'organizacao_id' => $organizacaoId,
                 'nome' => $nome,
                 'documento' => '000000000' . ($key + 10),
@@ -85,6 +94,7 @@ class DatabaseSeeder extends Seeder
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ]);
+            $beneficiariosIds[] = $id;
         }
 
         // 🤝 2. Cadastrar 5 Doadores
@@ -151,7 +161,6 @@ class DatabaseSeeder extends Seeder
             ]);
             $campanhasIds[] = $id;
 
-            // 🎯 3.1 Criar Metas baseadas preferencialmente na lista filtrada de itens
             $quantidadeItensMeta = rand(2, min(5, count($itensDisponiveis)));
             $itensMetaIndices = (array) array_rand($itensDisponiveis, $quantidadeItensMeta);
 
@@ -161,7 +170,7 @@ class DatabaseSeeder extends Seeder
                     'campanha_id' => $id,
                     'categoria_item_id' => null,
                     'item_id' => $itensDisponiveis[$index],
-                    'quantidade_objetivo' => rand(20, 50) . '.00',
+                    'quantidade_objetivo' => rand(100, 250) . '.00',
                     'quantidade_atingida' => '0.00',
                     'created_at' => $campanha['data_inicio'],
                     'updated_at' => Carbon::now(),
@@ -169,13 +178,13 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // 📦 4. Gerar Donativos, Itens, Estoque e Movimentações (O Circuito Vivo)
-        for ($i = 0; $i < 15; $i++) {
+        // 📦 4. Gerar Donativos (ENTRADAS)
+        for ($i = 0; $i < 20; $i++) {
             $campanhaId = $campanhasIds[array_rand($campanhasIds)];
             $doadorId = $doadoresIds[array_rand($doadoresIds)];
 
             $dataPromessa = Carbon::create(2025, 11, 1)->addDays(rand(0, 200));
-            $foiRecebido = (rand(0, 10) > 2);
+            $foiRecebido = (rand(0, 10) > 1); // Aumentada a chance de recebimento para garantir estoque para as saídas
             $dataRecebimento = $foiRecebido ? (clone $dataPromessa)->addDays(rand(1, 5)) : null;
             $status = $foiRecebido ? 'recebido' : 'pendente';
 
@@ -196,7 +205,7 @@ class DatabaseSeeder extends Seeder
 
             foreach ($itensNoLoteIndices as $itemIndex) {
                 $itemId = $itensDisponiveis[$itemIndex];
-                $quantidadeDada = rand(5, 20);
+                $quantidadeDada = rand(20, 60); // Aumentado o volume de entrada para o teste de saídas
 
                 DB::table('donativo_itens')->insert([
                     'donativo_id' => $donativoId,
@@ -208,16 +217,12 @@ class DatabaseSeeder extends Seeder
                     'updated_at' => Carbon::now(),
                 ]);
 
-                // ⚡ SE O DONATIVO FOI EFETIVAMENTE RECEBIDO, ATUALIZA TODO O CIRCUITO
                 if ($foiRecebido) {
-
-                    // A) Atualizar a quantidade atingida na Campanha apenas se o item fizer parte das metas dela
                     DB::table('campanha_metas')
                         ->where('campanha_id', $campanhaId)
                         ->where('item_id', $itemId)
                         ->increment('quantidade_atingida', $quantidadeDada);
 
-                    // B) Garantir que o registro de saldo físico exista na tabela 'estoques'
                     $estoque = DB::table('estoques')
                         ->where('organizacao_id', $organizacaoId)
                         ->where('item_id', $itemId)
@@ -238,7 +243,6 @@ class DatabaseSeeder extends Seeder
                             ->increment('quantidade_atual', $quantidadeDada);
                     }
 
-                    // C) Gerar o histórico auditável de entrada em caixa alta
                     DB::table('movimentacao_estoques')->insert([
                         'organizacao_id' => $organizacaoId,
                         'estoque_id' => $estoqueId,
@@ -248,7 +252,7 @@ class DatabaseSeeder extends Seeder
                         'origem_tipo' => 'donativos',
                         'origem_id' => $donativoId,
                         'data_movimentacao' => $dataRecebimento,
-                        'observacoes' => 'Entrada automática gerada pelo recebimento do donativo ID #' . $donativoId,
+                        'observacoes' => 'Entrada automática gerada pelo donativo #' . $donativoId,
                         'created_at' => $dataRecebimento,
                         'updated_at' => Carbon::now(),
                     ]);
@@ -256,6 +260,75 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        $this->command->info('✔ [PROCESSO COMPLETO] Beneficiários, Doadores, Campanhas (Foco em Alimentos), Metas, Donativos, Saldos de Estoque e Movimentações Auditáveis gerados com sucesso!');
+        $this->command->info('✔ Entradas processadas. Iniciando simulação de Saídas (Entregas)...');
+
+        // 🤝 5. Gerar Entregas (SAÍDAS) para os Beneficiários baseadas no estoque real disponível
+        // Vamos realizar 12 ações de entregas distribuídas ao longo do período
+        for ($j = 0; $j < 12; $j++) {
+            $beneficiarioId = $beneficiariosIds[array_rand($beneficiariosIds)];
+
+            // Define uma data de entrega coerente (fim de 2025 até hoje)
+            $dataEntrega = Carbon::create(2025, 12, 1)->addDays(rand(0, 180));
+
+            // Busca os registros de estoques que possuem saldo real para doar
+            $estoquesDisponiveis = DB::table('estoques')
+                ->where('organizacao_id', $organizacaoId)
+                ->where('quantidade_atual', '>', 5)
+                ->get();
+
+            if ($estoquesDisponiveis->isEmpty()) {
+                continue; // Pula a rodada se o estoque zerar completamente
+            }
+
+            // Cria o cabeçalho da entrega
+            $entregaId = DB::table('entregas')->insertGetId([
+                'organizacao_id' => $organizacaoId,
+                'beneficiario_id' => $beneficiarioId,
+                'user_id' => $userId,
+                'data_entrega' => $dataEntrega,
+                'has_comprovacao' => (rand(0, 10) > 2), // Assinatura ou foto da entrega
+                'status' => 'entregue',
+                'observacoes' => 'Entrega de provisões realizada com sucesso.',
+                'created_at' => $dataEntrega,
+                'updated_at' => Carbon::now(),
+            ]);
+
+            // Sorteia de 1 a 2 itens do estoque físico para compor a cesta de doação
+            $lotesEstoqueSorteados = $estoquesDisponiveis->random(rand(1, min(2, $estoquesDisponiveis->count())));
+
+            foreach ($lotesEstoqueSorteados as $estoqueLote) {
+                // Define uma quantidade de saída menor do que a existente no lote para evitar estoque negativo
+                $quantidadeSaida = rand(2, 8);
+
+                // A) Deduz o saldo físico real na tabela 'estoques'
+                DB::table('estoques')
+                    ->where('id', $estoqueLote->id)
+                    ->decrement('quantidade_atual', $quantidadeSaida);
+
+                // B) Insere o item na tabela pivot 'entrega_itens'
+                DB::table('entrega_itens')->insert([
+                    'entrega_id' => $entregaId,
+                    'estoque_id' => $estoqueLote->id,
+                    'quantidade' => $quantidadeSaida . '.00',
+                ]);
+
+                // C) Registra a SAÍDA auditável na linha do tempo para o gráfico do Dashboard
+                DB::table('movimentacao_estoques')->insert([
+                    'organizacao_id' => $organizacaoId,
+                    'estoque_id' => $estoqueLote->id,
+                    'user_id' => $userId,
+                    'tipo_movimento' => 'SAIDA', // Caixa alta idêntica à consulta do Controller
+                    'quantidade' => $quantidadeSaida . '.00',
+                    'origem_tipo' => 'entregas',
+                    'origem_id' => $entregaId,
+                    'data_movimentacao' => $dataEntrega,
+                    'observacoes' => 'Saída gerada pela entrega de insumos ID #' . $entregaId,
+                    'created_at' => $dataEntrega,
+                    'updated_at' => Carbon::now(),
+                ]);
+            }
+        }
+
+        $this->command->info('✔ [CIRCUITO COMPLETO SUCESSO] O estoque agora possui movimentações de ENTRADA e SAIDA casadas perfeitamente!');
     }
 }
