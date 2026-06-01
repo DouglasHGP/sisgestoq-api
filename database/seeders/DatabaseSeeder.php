@@ -17,14 +17,22 @@ class DatabaseSeeder extends Seeder
         $organizacaoId = 1;
 
         // 👤 ID do Usuário operador que vai assinar as movimentações de estoque
-        // Busca o primeiro usuário da organização ou assume ID 1
         $userId = DB::table('users')->where('organizacao_id', $organizacaoId)->value('id') ?? 1;
 
-        // 🔍 Recupera os itens existentes que nasceram com a organização
+        // 🔍 Prioriza os itens da categoria de Alimentos (ID 7)
         $itensDisponiveis = DB::table('itens')
             ->where('organizacao_id', $organizacaoId)
+            ->where('categoria_item_id', 7)
             ->pluck('id')
             ->toArray();
+
+        // 🔄 Fallback: Se não houver itens cadastrados na categoria 7, pega qualquer item disponível
+        if (empty($itensDisponiveis)) {
+            $itensDisponiveis = DB::table('itens')
+                ->where('organizacao_id', $organizacaoId)
+                ->pluck('id')
+                ->toArray();
+        }
 
         if (empty($itensDisponiveis)) {
             $this->command->error('Nenhum item encontrado no catálogo. Cadastre itens antes de rodar este seeder.');
@@ -69,7 +77,7 @@ class DatabaseSeeder extends Seeder
                 'organizacao_id' => $organizacaoId,
                 'nome' => $nome,
                 'documento' => '000000000' . ($key + 10),
-                'telefone' => '919888877' . str_pad($key, 2, '0', STR_PAD_LEFT),
+                'telefone' => '919858876' . str_pad($key, 2, '0', STR_PAD_LEFT),
                 'endereco' => 'Comunidade local, Belém - PA, Nº ' . ($key * 12 + 5),
                 'renda_familiar' => rand(400, 1400) . '.00',
                 'observacoes' => 'Família triada para acompanhamento social recorrente.',
@@ -94,7 +102,7 @@ class DatabaseSeeder extends Seeder
                 'organizacao_id' => $organizacaoId,
                 'nome' => $doador['nome'],
                 'documento' => '1112223330001' . $key,
-                'telefone' => '9199111223' . $key,
+                'telefone' => '9198597223' . $key,
                 'email' => $doador['email'],
                 'tipo' => $doador['tipo'],
                 'observacoes' => 'Doador ativo e engajado.',
@@ -114,15 +122,15 @@ class DatabaseSeeder extends Seeder
                 'ativo' => false
             ],
             [
-                'nome' => 'Ação Mensal de Segurança Alimentar',
-                'descricao' => 'Manutenção contínua do estoque de alimentos não-perecíveis (Cestas Básicas).',
-                'data_inicio' => Carbon::create(2026, 1, 11),
-                'data_fim' => Carbon::create(2026, 6, 30),
+                'nome' => 'Ação Social - Santa Ceia',
+                'descricao' => 'Participe desta corrente de solidariedade! Na primeira semana de cada mês, recebemos e distribuímos cestas básicas para famílias em situação de vulnerabilidade. Sua contribuição é um gesto de amor que leva alimento, esperança e dignidade a quem mais precisa. Doe, compartilhe e envolva sua família nesta missão. Juntos, podemos transformar vidas e demonstrar o amor de Cristo por meio de ações concretas. 🙏🤝✨',
+                'data_inicio' => Carbon::create(2026, 1, 1),
+                'data_fim' => Carbon::create(2026, 12, 31),
                 'ativo' => true
             ],
             [
-                'nome' => 'Arrecadação Escola Bíblica de Férias (EBF 2026)',
-                'descricao' => 'Lanches e materiais pedagógicos para o acolhimento das crianças.',
+                'nome' => 'Escola Bíblica de Férias 2026',
+                'descricao' => 'Participe da campanha EBD 2026 da Assembleia de Deus! Sua doação de mantimentos e materiais escolares fará a diferença na vida de muitas famílias e crianças. Contribua com amor e solidariedade. Também incentive e traga as crianças para participar das atividades especiais preparadas com ensino, diversão e crescimento espiritual. Juntos, podemos semear esperança, conhecimento e fé para transformar vidas! 🙏📚❤️',
                 'data_inicio' => Carbon::create(2026, 5, 1),
                 'data_fim' => Carbon::create(2026, 7, 15),
                 'ativo' => true
@@ -143,17 +151,18 @@ class DatabaseSeeder extends Seeder
             ]);
             $campanhasIds[] = $id;
 
-            // 🎯 3.1 Criar Metas Internas por Itens para cada campanha aberta
-            // Vincula de 2 a 3 itens do catálogo para serem a meta oficial dessa campanha
-            $itensMeta = (array) array_rand($itensDisponiveis, rand(2, min(3, count($itensDisponiveis))));
-            foreach ($itensMeta as $index) {
+            // 🎯 3.1 Criar Metas baseadas preferencialmente na lista filtrada de itens
+            $quantidadeItensMeta = rand(2, min(5, count($itensDisponiveis)));
+            $itensMetaIndices = (array) array_rand($itensDisponiveis, $quantidadeItensMeta);
+
+            foreach ($itensMetaIndices as $index) {
                 DB::table('campanha_metas')->insert([
                     'organizacao_id' => $organizacaoId,
                     'campanha_id' => $id,
-                    'categoria_item_id' => null, // Foco estrito em itens
+                    'categoria_item_id' => null,
                     'item_id' => $itensDisponiveis[$index],
-                    'quantidade_objetivo' => rand(200, 500) . '.00', // Meta de arrecadação
-                    'quantidade_atingida' => '0.00', // Vai ser computada dinamicamente abaixo
+                    'quantidade_objetivo' => rand(20, 50) . '.00',
+                    'quantidade_atingida' => '0.00',
                     'created_at' => $campanha['data_inicio'],
                     'updated_at' => Carbon::now(),
                 ]);
@@ -166,7 +175,7 @@ class DatabaseSeeder extends Seeder
             $doadorId = $doadoresIds[array_rand($doadoresIds)];
 
             $dataPromessa = Carbon::create(2025, 11, 1)->addDays(rand(0, 200));
-            $foiRecebido = (rand(0, 10) > 2); // 80% de chance de já ter sido entregue no templo
+            $foiRecebido = (rand(0, 10) > 2);
             $dataRecebimento = $foiRecebido ? (clone $dataPromessa)->addDays(rand(1, 5)) : null;
             $status = $foiRecebido ? 'recebido' : 'pendente';
 
@@ -182,14 +191,13 @@ class DatabaseSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ]);
 
-            // Define os itens que este doador trouxe especificamente neste lote
-            $itensNoLote = (array) array_rand($itensDisponiveis, rand(1, min(3, count($itensDisponiveis))));
+            $quantidadeItensNoLote = rand(1, min(3, count($itensDisponiveis)));
+            $itensNoLoteIndices = (array) array_rand($itensDisponiveis, $quantidadeItensNoLote);
 
-            foreach ($itensNoLote as $itemIndex) {
+            foreach ($itensNoLoteIndices as $itemIndex) {
                 $itemId = $itensDisponiveis[$itemIndex];
-                $quantidadeDada = rand(10, 50); // Ex: 25 kg de arroz
+                $quantidadeDada = rand(5, 20);
 
-                // Inserir o item no lote de donativos
                 DB::table('donativo_itens')->insert([
                     'donativo_id' => $donativoId,
                     'item_id' => $itemId,
@@ -200,10 +208,10 @@ class DatabaseSeeder extends Seeder
                     'updated_at' => Carbon::now(),
                 ]);
 
-                // ⚡ SE O DONATIVO FOI EFETIVAMENTE RECEBIDO, ATUALIZA TODO O CIRCUITO:
+                // ⚡ SE O DONATIVO FOI EFETIVAMENTE RECEBIDO, ATUALIZA TODO O CIRCUITO
                 if ($foiRecebido) {
 
-                    // A) Atualizar a quantidade atingida na Campanha (campanha_metas)
+                    // A) Atualizar a quantidade atingida na Campanha apenas se o item fizer parte das metas dela
                     DB::table('campanha_metas')
                         ->where('campanha_id', $campanhaId)
                         ->where('item_id', $itemId)
@@ -230,15 +238,15 @@ class DatabaseSeeder extends Seeder
                             ->increment('quantidade_atual', $quantidadeDada);
                     }
 
-                    // C) Gerar o histórico auditável de entrada na tabela 'movimentacao_estoques'
+                    // C) Gerar o histórico auditável de entrada em caixa alta
                     DB::table('movimentacao_estoques')->insert([
                         'organizacao_id' => $organizacaoId,
                         'estoque_id' => $estoqueId,
                         'user_id' => $userId,
-                        'tipo_movimento' => 'entrada',
+                        'tipo_movimento' => 'ENTRADA',
                         'quantidade' => $quantidadeDada . '.00',
-                        'origem_tipo' => 'donativos', // Origem textual conforme fillable
-                        'origem_id' => $donativoId,   // ID do Donativo gerado
+                        'origem_tipo' => 'donativos',
+                        'origem_id' => $donativoId,
                         'data_movimentacao' => $dataRecebimento,
                         'observacoes' => 'Entrada automática gerada pelo recebimento do donativo ID #' . $donativoId,
                         'created_at' => $dataRecebimento,
@@ -248,6 +256,6 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        $this->command->info('✔ [PROCESSO COMPLETO] Beneficiários, Doadores, Campanhas, Metas, Donativos, Saldos de Estoque e Movimentações Auditáveis gerados com sucesso!');
+        $this->command->info('✔ [PROCESSO COMPLETO] Beneficiários, Doadores, Campanhas (Foco em Alimentos), Metas, Donativos, Saldos de Estoque e Movimentações Auditáveis gerados com sucesso!');
     }
 }
