@@ -17,12 +17,10 @@ class Estoque extends Model
         'organizacao_id',
         'item_id',
         'quantidade_atual',
-        'estoque_minimo',
     ];
 
     protected $casts = [
         'quantidade_atual' => 'decimal:2',
-        'estoque_minimo' => 'decimal:2',
     ];
 
     protected $appends = ['descricao_completa'];
