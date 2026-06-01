@@ -1,42 +1,41 @@
 @startuml
+left to right direction
+
 skinparam theme vori
-skinparam ActivityFontSize 12
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+
+' --- CONTROLE DE LARGURA DAS CAIXAS ---
+skinparam rectangleMaxWidth 180
 
 title Fluxo Metodológico Aplicado - SisGestoQ
 
-start
+' --- PONTEIROS DE INÍCIO E FIM (CÍRCULOS EMULADOS) ---
+circle " " as INICIO #black
+circle " " as FIM #black
 
-:Diagnóstico das Ações Sociais\nna Região Metropolitana de Belém;
+' --- DEFINIÇÃO DAS ETAPAS REORGANIZADAS CONFORME A IMAGEM ---
+rectangle "Diagnóstico das\n Ações Sociais\n (Belém e Marajó)" as E1
+rectangle "Identificação\n de Problemas \n(Controle Manual)" as E2
+rectangle "Modelagem\n da Solução" as E3
+rectangle "Modelagem e\n Desenvolvimento\n do SisGestoQ\n (Laravel + Quasar)" as E4
+rectangle "Validação e \nRefinamento\nda Solução" as E5
+rectangle "Disponibilização\n da Plataforma\n (Hospedagem VPS)" as E6
 
-:Identificação de Problemas\nna Gestão de Donativos\n(Planilhas, Controle Manual,\nBaixa Transparência);
+' --- VETORES E CONEXÕES HORIZONTAIS ---
+INICIO --> E1
+E1 --> E2
 
-:Levantamento das Necessidades\nde Gestores, Voluntários e Doadores;
+' Divisão paralela de modelagem e desenvolvimento
+E2 --> E3
+E2 --> E4
 
-:Modelagem da Solução;
+' Convergência para validação
+E3 --> E5
+E4 --> E5
 
-:Desenvolvimento do SisGestoQ;
-
-repeat
-
-:Validação com Dados Reais\n(Cestas Básicas,\nEBF e Missão Marajó);
-
-if (Atende às necessidades\nidentificadas?) then (Sim)
-
-:Disponibilização da Plataforma;
-
-:Maior Transparência\nnas Campanhas;
-
-:Melhoria do Controle\nLogístico;
-
-:Fortalecimento das Ações\nHumanitárias;
-
-stop
-
-else (Não)
-
-:Refinamento da Solução;
-
-endif
-
+' Finalização do fluxo
+E5 --> E6
+E6 --> FIM
 
 @enduml
